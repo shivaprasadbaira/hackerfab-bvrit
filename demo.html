@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HackerFab BVRIT — Realistic 3D DLP Maskless Lithography Demo</title>
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <style>
+    :root { --background:#0f172a; --card:#1e293b; --content:#273549; --border:#475569; --foreground:#f8fafc; --muted-foreground:#94a3b8; --primary:#3b82f6; --primary-foreground:#ffffff; --link:#60a5fa; --success:#22c55e; }
+    * { box-sizing: border-box; }
+    body { margin:0; padding:12px; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background:var(--background); color:var(--foreground); font-size:14px; }
+    .max-w-7xl { max-width: 1280px; margin: 0 auto; }
+    .space-y-3 > * + * { margin-top: 12px; }
+    .space-y-2\.5 > * + * { margin-top: 10px; }
+    .space-y-1\.5 > * + * { margin-top: 6px; }
+    .space-y-1 > * + * { margin-top: 4px; }
+    .space-y-0\.5 > * + * { margin-top: 2px; }
+    .rounded-lg { border-radius: 10px; } .rounded { border-radius: 6px; }
+    .p-3 { padding: 12px; } .p-2\.5 { padding: 10px; } .p-2 { padding: 8px; } .p-1\.5 { padding: 6px; }
+    .px-3 { padding-left:12px; padding-right:12px; } .px-2\.5 { padding-left:10px; padding-right:10px; } .px-2 { padding-left:8px; padding-right:8px; }
+    .py-1\.5 { padding-top:6px; padding-bottom:6px; } .py-1 { padding-top:4px; padding-bottom:4px; } .py-0\.5 { padding-top:2px; padding-bottom:2px; }
+    .pb-2 { padding-bottom:8px; } .pb-1 { padding-bottom:4px; } .pt-1 { padding-top:4px; } .pt-0\.5 { padding-top:2px; } .pr-1 { padding-right:4px; }
+    .flex { display:flex; } .flex-col { flex-direction:column; } .flex-wrap { flex-wrap:wrap; } .flex-1 { flex:1; }
+    .items-center { align-items:center; } .items-start { align-items:start; } .justify-between { justify-content:space-between; }
+    .gap-3 { gap:12px; } .gap-2 { gap:8px; } .gap-1\.5 { gap:6px; }
+    .grid { display:grid; } .grid-cols-1 { grid-template-columns: 1fr; }
+    @media (min-width:1024px) { .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); } .lg\:col-span-8 { grid-column: span 8 / span 8; } .lg\:col-span-4 { grid-column: span 4 / span 4; } }
+    .w-full { width:100%; } .w-28 { width:112px; } .whitespace-nowrap { white-space:nowrap; } .min-w-\[160px\] { min-width:160px; } .max-h-\[240px\] { max-height:240px; } .max-h-\[420px\] { max-height:420px; }
+    .h-auto { height:auto; } .block { display:block; } .hidden { display:none; } .shrink-0 { flex-shrink:0; } .truncate { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .overflow-hidden { overflow:hidden; } .overflow-y-auto { overflow-y:auto; }
+    .text-base { font-size:16px; } .text-sm { font-size:14px; } .text-xs { font-size:12px; }
+    .font-semibold { font-weight:600; } .font-medium { font-weight:500; } .font-mono { font-family: ui-monospace, Consolas, monospace; }
+    .leading-relaxed { line-height:1.5; } .text-left { text-align:left; } .cursor-pointer { cursor:pointer; } .transition-colors { transition: background-color 0.15s, color 0.15s, border-color 0.15s; }
+    .bg-\[var\(--background\)\] { background:var(--background); } .bg-\[var\(--card\)\] { background:var(--card); } .bg-\[var\(--content\)\] { background:var(--content); } .bg-\[var\(--primary\)\] { background:var(--primary); }
+    .text-\[var\(--foreground\)\] { color:var(--foreground); } .text-\[var\(--muted-foreground\)\] { color:var(--muted-foreground); } .text-\[var\(--primary-foreground\)\] { color:var(--primary-foreground); } .text-\[var\(--link\)\] { color:var(--link); } .text-\[var\(--success\)\] { color:var(--success); }
+    .border { border:1px solid var(--border); } .border-t { border-top:1px solid var(--border); } .border-b { border-bottom:1px solid var(--border); } .border-\[var\(--border\)\] { border-color:var(--border); }
+    button { border:1px solid var(--border); background:var(--content); color:var(--foreground); }
+    canvas { touch-action: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3">
+  <div class="max-w-7xl mx-auto space-y-3">
+    <!-- Top Header & Transport Controls -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3">
+          <img src="images/logo.png" alt="HackerFab BVRIT" style="height:36px;width:auto;border-radius:6px;background:#ffffff;padding:3px 8px;" />
+          <div>
+            <h1 class="text-base font-semibold text-[var(--foreground)] m-0">
+              HackerFab BVRIT — Realistic 3D Lithography Machine Demo
+            </h1>
+            <p class="text-xs text-[var(--muted-foreground)] m-0">
+              Hover or click any part to inspect · Drag to orbit 360° · Scroll to zoom · <a href="index.html" class="text-[var(--link)]">← Back to Website</a>
+            </p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 text-xs">
+          <button id="btn-play" class="px-3 py-1.5 rounded font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">⏸ Pause</button>
+          <button id="btn-restart" class="px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer">↺ Restart</button>
+          <button id="btn-speed" class="px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] font-mono cursor-pointer">1.0×</button>
+          <button id="btn-labels" class="px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Labels: ON</button>
+          <button id="btn-autocam" class="px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Auto Cam: ON</button>
+          <button id="btn-record" class="px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer" title="Record one 52s full loop to WebM video">🔴 Record Video (.webm)</button>
+          <button id="btn-fullscreen" class="px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] cursor-pointer" title="Toggle Fullscreen Presentation">⛶ Fullscreen</button>
+        </div>
+      </div>
+
+      <!-- Timeline Scrubber & Chapters -->
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <span id="play-status" class="font-mono font-semibold text-[var(--success)] whitespace-nowrap shrink-0">● PLAYING</span>
+        <span id="time-label" class="font-mono text-[var(--muted-foreground)] w-28 whitespace-nowrap shrink-0">00:00.0 / 00:52</span>
+        <input id="scrubber" type="range" min="0" max="52" step="0.05" value="0" class="flex-1 min-w-[160px] accent-[var(--primary)] cursor-pointer" />
+      </div>
+      <div id="err-banner" class="hidden p-2 rounded border border-[var(--border)] bg-[var(--content)] text-xs font-mono text-[var(--foreground)]"></div>
+      <div id="rec-banner" class="hidden p-2.5 rounded border border-[var(--border)] bg-[var(--content)] text-xs flex items-center justify-between gap-2">
+        <span>✅ <strong>Video Downloaded!</strong> Check Downloads for <code>BVRIT_DLP_Lithography_3D_Demo.webm</code> (ready for PPT or YouTube/Drive).</span>
+        <button id="btn-close-rec" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] cursor-pointer">Dismiss</button>
+      </div>
+      <div id="chapter-bar" class="flex flex-wrap gap-1.5 text-xs"></div>
+    </div>
+
+    <!-- Main Split Layout: 3D Stage (left) + Optical Telemetry & Component Inspector (right) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-start">
+      <!-- 3D Viewport Card -->
+      <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-lg overflow-hidden flex flex-col">
+        <div class="relative w-full">
+          <canvas id="scene3d" width="960" height="580" class="w-full h-auto block cursor-grab active:cursor-grabbing"></canvas>
+        </div>
+        <!-- Live Caption Bar -->
+        <div class="p-3 border-t border-[var(--border)] bg-[var(--content)] space-y-1">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="chap-title" class="text-sm font-semibold text-[var(--foreground)]"></span>
+            <span id="chap-badge" class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]"></span>
+          </div>
+          <p id="chap-desc" class="text-xs text-[var(--muted-foreground)] m-0 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <!-- Optical Telemetry & Component Inspector Panel -->
+      <div class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-lg p-3 space-y-2.5">
+        <!-- Optical Telemetry HUD -->
+        <div class="p-2.5 rounded border border-[var(--border)] bg-[var(--content)] space-y-1.5 text-xs">
+          <div class="flex items-center justify-between border-b border-[var(--border)] pb-1">
+            <span class="font-semibold text-[var(--foreground)]">Optical Telemetry HUD</span>
+            <span id="hud-mode" class="font-mono text-[var(--success)] font-semibold">STANDBY</span>
+          </div>
+          <div class="p-1.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono text-[var(--link)] text-xs" id="hud-formula">
+            R = 0.61·λ / NA ≈ 0.99 µm (405 nm, 10× NA 0.25)
+          </div>
+          <div class="space-y-1 font-mono text-xs">
+            <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">Light Beam:</span><span id="hud-beam" class="text-[var(--foreground)] truncate">Ready</span></div>
+            <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">DMD Array:</span><span id="hud-dmd" class="text-[var(--foreground)] truncate">1920×1080 · 5.4 µm → 0.54 µm</span></div>
+            <div class="flex justify-between gap-2"><span class="text-[var(--muted-foreground)]">Chuck &amp; Focus:</span><span id="hud-chuck" class="text-[var(--foreground)] truncate">-70 kPa Vac · ±3.24 µm DoF</span></div>
+          </div>
+          <div id="stage-status" class="pt-1 border-t border-[var(--border)] space-y-0.5 font-mono text-xs"></div>
+        </div>
+
+        <div class="flex items-center justify-between border-b border-[var(--border)] pb-2">
+          <h2 class="text-sm font-semibold text-[var(--foreground)] m-0">All <span id="comp-count"></span> Real Components</h2>
+          <button id="btn-clear-sel" class="text-xs text-[var(--link)] cursor-pointer hidden">Show All</button>
+        </div>
+
+        <!-- Selected / Hovered Component Detail Box -->
+        <div id="comp-detail" class="p-2.5 rounded border border-[var(--border)] bg-[var(--content)] text-xs space-y-1">
+          <div id="det-name" class="font-semibold text-[var(--foreground)]">Hover or click any part in 3D</div>
+          <div id="det-meta" class="font-mono text-[var(--muted-foreground)]">Shows exact physical role &amp; specification</div>
+          <p id="det-role" class="text-[var(--foreground)] m-0 pt-0.5 leading-relaxed"></p>
+        </div>
+
+        <div id="comp-list" class="space-y-1 max-h-[240px] overflow-y-auto pr-1 text-xs"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ALL 30 REAL COMPONENTS (EXACT PLACEMENT & SHORT DIRECT TAGS)
+    // =========================================================================
+    const COMPONENTS = [
+      { id: 'psu',      short: 'DC PSU',          num: 'E1',    group: 'Power & Light',       name: '12V/24V DC Power Brick',        spec: 'Bench AC-DC Supply',          pos: [-300, -16, 115],  role: 'Supplies clean DC power to TI DLP board, Arduino stepper drivers, UV driver, and vacuum pump.' },
+      { id: 'heatsink', short: 'Cu Heatsink',     num: 'L2',    group: 'Power & Light',       name: 'Copper Heatsink + Fan',         spec: 'Finned Thermal Block',        pos: [-246, -48, 0],    role: 'Finned copper block + cooling fan removes heat from the 405 nm UV LED so brightness stays stable.' },
+      { id: 'uvled',    short: '405nm UV LED',    num: 'L1',    group: 'Power & Light',       name: '405 nm UV LED (Ktron/SST-10)',  spec: 'MCPCB + Violet Dome',         pos: [-222, -48, 0],    role: 'Replaces the stock Blue LED; emits 405 nm near-UV photons to expose S1813 photoresist.' },
+      { id: 'uvdrv',    short: 'UV Driver',       num: 'E2',    group: 'Power & Light',       name: 'UV Constant-Current Driver',    spec: 'PWM Shutter (M3/M5)',         pos: [-268, -14, -85],  role: 'Regulates LED current and receives hardware TTL pulse from Arduino for exact exposure time.' },
+      { id: 'dlp_pcb',  short: 'TI DLP471TP',     num: 'D1',    group: 'DLP Engine',          name: 'TI DLPDLCR471TPEVM PCB',        spec: 'Red EVM · HDMI + Fan',        pos: [-176, -86, 0],    role: 'Red TI controller board with heatsink, fan, HDMI & flex cables; controlled via DLPDLC-GUI.' },
+      { id: 'tir',      short: 'Condenser+TIR',   num: 'D2',    group: 'DLP Engine',          name: 'Condenser Lens + TIR Prism',    spec: 'Glass Optical Integrator',    pos: [-190, -48, 0],    role: 'Collimates the 405 nm LED light into a uniform square beam and reflects it onto the DMD.' },
+      { id: 'dmd',      short: 'DMD Mirrors',     num: 'D3',    group: 'DLP Engine',          name: 'DMD Micromirror Chip',          spec: '1920×1080 · 5.4 µm Pitch',    pos: [-150, -48, 0],    role: 'Tilts mirrors +17° (ON → forward into tube) or -17° (OFF → sideways into Beam Dump).' },
+      { id: 'dump',     short: 'Beam Dump',       num: 'D4',    group: 'DLP Engine',          name: 'Internal Beam Dump',            spec: 'Matte Black Absorber',        pos: [-150, -18, 46],   role: 'Absorbs discarded UV light from -17° OFF mirrors so dark circuit lines stay unexposed.' },
+
+      // DLP CNC Arm (Parts 1-6)
+      { id: 'p1_2',     short: '1+2 Plate',       num: '1+2',   group: 'DLP Arm (CNC 1–6)',   name: 'Parts 1 & 2: Square Plate',     spec: '1_adapter + 2_SM1A53_Sqpl',   pos: [-112, -48, 0],    role: 'Square machined aluminum plate bolted to the DLP front face (4× M2 screws).' },
+      { id: 'p3_4',     short: '3+4 Coupler',     num: '3+4',   group: 'DLP Arm (CNC 1–6)',   name: 'Parts 3 & 4: Tube + Coupler',   spec: '3_SM1L03 + 4_SM1CPL05',       pos: [-86, -48, 0],     role: 'Short spacer + friction collar allowing rotation without twisting wires.' },
+      { id: 'p5',       short: '5a/5b Focus',     num: '5a/5b', group: 'DLP Arm (CNC 1–6)',   name: 'Part 5: Adjustable Tube',       spec: '5a_SM1V05 + 5b_var Ring',     pos: [-56, -48, 0],     role: 'Threaded telescoping barrel with lock ring to set exact 160 mm DMD-to-objective distance.' },
+      { id: 'p6',       short: '6 Tube',          num: '6',     group: 'DLP Arm (CNC 1–6)',   name: 'Part 6: Fixed Lens Tube',       spec: '6_SM1L05 (M27×1.5)',          pos: [-30, -48, 0],     role: 'Threaded tube joining adjustable sleeve Part 5 into the central beamsplitter cube.' },
+
+      // Central Cube (Part 15 + #45377)
+      { id: 'p15',      short: 'Cube 15',         num: '15',    group: 'Central Cube',        name: 'Part 15: Beamsplitter Cube',    spec: '15_CM1_DCH (VMC Cutaway)',    pos: [6, -48, 0],       role: 'Open-window machined aluminum cube connecting DLP, Camera, and Objective arms at 90°.' },
+      { id: 'bs_plate', short: 'Plate #45377',    num: 'BS',    group: 'Central Cube',        name: 'Edmund #45377 Beamsplitter',    spec: '25×25 mm · 25R/75T at 45°',   pos: [6, -48, 0],       role: 'Thin coated glass plate at 45°: passes 75% UV forward and reflects 25% wafer image to camera.' },
+
+      // Camera Side Arm (Parts 7-11 + Safelight + Camera)
+      { id: 'p7_8',     short: '7+8 Coupler',     num: '7+8',   group: 'Camera Arm (CNC 7–11)',name: 'Parts 7 & 8: Side Tube+Collar', spec: '7_SM1L10 + 8_SM1CPL10',       pos: [6, -48, -44],     role: 'Exits Cube 15 at 90° toward the camera and couples smoothly to focus tube 9.' },
+      { id: 'p9',       short: '9a/9b Focus',     num: '9a/9b', group: 'Camera Arm (CNC 7–11)',name: 'Part 9: Camera Focus Tube',     spec: '9a_SM1V10 + 9b_var Ring',     pos: [6, -48, -78],     role: 'Threaded focus barrel adjusted until camera image & UV spot are sharp together (parfocal).' },
+      { id: 'p10_11',   short: '10+11 C-Mnt',     num: '10+11', group: 'Camera Arm (CNC 7–11)',name: 'Parts 10 & 11: C-Mount Adapter',spec: '10_SM1L10 + 11_SM1A9',        pos: [6, -48, -108],    role: 'Adapts M27×1.5 aluminum tube down to standard C-mount thread for the Basler camera.' },
+      { id: 'amber',    short: 'Amber LED',       num: 'S1',    group: 'Camera Arm (CNC 7–11)',name: 'Amber Safelight + 450nm LP',    spec: '590–630 nm Safe Illumination',pos: [34, -48, -72],    role: 'Lights up wafer in safe amber/red light so camera sees alignment marks without exposing resist.' },
+      { id: 'cam',      short: 'Basler Cam',      num: 'C1',    group: 'Camera Arm (CNC 7–11)',name: 'Basler Ace USB3 Camera',        spec: 'C-Mount + Basler Pylon',      pos: [6, -48, -142],    role: 'Streams magnified live wafer video over USB3 to laptop for focus and alignment.' },
+
+      // Objective Arm (Parts 12-14 + 10x Objective)
+      { id: 'p13_12',   short: '12+13 Tubes',     num: '12+13', group: 'Objective Arm (12–14)',name: 'Parts 13 & 12: Front Tubes',   spec: '13_SM1L03 + 12_SM1L05',       pos: [44, -48, 0],      role: 'Sets exact front spacing between Cube 15 and the microscope objective.' },
+      { id: 'p14',      short: '14 RMS Adpt',     num: '14',    group: 'Objective Arm (12–14)',name: 'Part 14: RMS Thread Adapter',   spec: '14_SM1A3 (M27 → RMS)',        pos: [66, -48, 0],      role: 'Steps M27×1.5 thread down to standard RMS microscope thread (0.800"-36).' },
+      { id: 'obj',      short: '10× Objective',   num: 'O1',    group: 'Objective Arm (12–14)',name: 'Edmund 10× Objective (#5386)',  spec: '160mm DIN · Yellow Band',     pos: [96, -48, 0],      role: 'Tapered microscope lens shrinks DMD 10× (5.4 → 0.54 µm/px; ~8 mm WD; ±3.24 µm DoF).' },
+
+      // Wafer, Vacuum Chuck & XYZ Stage
+      { id: 'wafer',    short: 'Si Wafer',        num: 'W1',    group: 'Stage & Wafer',       name: 'Si Wafer (SiO₂ + S1813)',       spec: 'Circular Wafer Disc',         pos: [148, -48, 0],     role: 'SiO₂-coated silicon wafer (tube furnace) spun with 405 nm S1813 resist (spin coater).' },
+      { id: 'chuck',    short: 'Vac Chuck',       num: 'W2',    group: 'Stage & Wafer',       name: 'Vacuum Chuck + O-Ring',         spec: 'Round Suction Holder',        pos: [162, -48, 0],     role: 'Round chuck with suction seal holding wafer upright in horizontal mode.' },
+      { id: 'pump',     short: 'Vacuum Pump',     num: 'W3',    group: 'Stage & Wafer',       name: 'Mini DC Vacuum Pump',           spec: 'Motor + Blue Air Hose',       pos: [215, -18, 128],   role: 'Pulls gentle suction through the blue pneumatic hose so wafer never slips.' },
+      { id: 'stage',    short: 'XYZ Stage',       num: 'M1',    group: 'Stage & Wafer',       name: '40 mm XYZ Stage + 3× NEMA',     spec: 'Leadscrews + Stepper Motors', pos: [214, -36, 0],     role: '3 stacked precision slide plates + leadscrews + NEMA motors step X/Y tiles and focus Z.' },
+
+      // Control & Safety
+      { id: 'arduino',  short: 'Arduino+CNC',     num: 'E3',    group: 'Control & Safety',    name: 'Arduino + CNC Shield',          spec: '3× Drivers · 115200 baud',    pos: [-48, -14, -155],  role: 'Blue Arduino + red CNC shield + stepper drivers step X/Y/Z motors and gate UV exposure.' },
+      { id: 'laptop',   short: 'Host Laptop',     num: 'E4',    group: 'Control & Safety',    name: 'Host Laptop (litho-ui)',        spec: 'Live Camera + HDMI Mask',     pos: [152, -10, -168],  role: 'Open laptop runs stage UI, Basler live crosshair view, DLPDLC-GUI, and HDMI mask output.' },
+      { id: 'shield',   short: 'UV Shield',       num: 'S2',    group: 'Control & Safety',    name: 'Amber UV Enclosure + Goggles',  spec: 'OD4+ 405 nm Acrylic',         pos: [168, -44, 78],    role: 'Amber acrylic shield blocks stray 405 nm UV and room tube-light from exposing resist.' },
+      { id: 'gantry',   short: '2040 Gantry',     num: 'F1',    group: 'Control & Safety',    name: '2040 V-Slot Vertical Gantry',   spec: 'BVRIT V2.1+ Upgrade Frame',   pos: [6, -155, 78],     role: 'Shown in Ch 6: extruded aluminum tower holds the exact 1–15 tubes vertically over a flat wafer.' }
+    ];
+
+    // =========================================================================
+    // 2. 6-CHAPTER STORYLINE (52 SECONDS)
+    // =========================================================================
+    const DURATION = 52.0;
+    const CHAPTERS = [
+      { id: 0, start: 0,  end: 8,  btnLabel: '1. Overview & Vacuum', title: '1. Full Horizontal Bench Setup (IITB V1 Layout)', badge: 'All Components Connected',
+        mode: 'INIT / VACUUM', formula: 'Target: 2–5 µm features · ₹3.0L Budget · 30 Parts',
+        beam: 'Power & Vacuum Check', dmd: '1920×1080 Standby', chuck: 'Pump ON (-70 kPa Suction)',
+        desc: 'Left: DC PSU, Copper Heatsink & red TI DLPDLCR471TPEVM board. Center: round CNC aluminum tubes (1–15) & Basler Ace camera. Right: 10× objective facing the circular Si wafer held by vacuum pump on the 3-motor XYZ stage.',
+        cam: { yaw: 0.44, pitch: 0.44, zoom: 0.96, tx: -10, ty: -38, tz: -12 },
+        tags: ['psu', 'dlp_pcb', 'p15', 'cam', 'obj', 'wafer', 'stage', 'pump', 'arduino', 'laptop'] },
+      { id: 1, start: 8,  end: 17, btnLabel: '2. Safe Alignment', title: '2. Safe Alignment Mode (590–630 nm Amber Safelight)', badge: 'UV OFF · Camera Focus',
+        mode: 'ALIGN (SAFE)', formula: 'DoF = ±λ / (2·NA²) ≈ ±3.24 µm (590 nm safe)',
+        beam: '590–630 nm Amber (UV OFF)', dmd: 'Uniform Alignment Field', chuck: 'Basler Z-Focus Locking',
+        desc: 'Amber LED shines safe yellow-red light into Cube 15, bounces off 45° Plate #45377 through the 10× objective onto the wafer, and returns straight into the Basler Ace camera so you focus cleanly on the laptop screen.',
+        cam: { yaw: 0.36, pitch: 0.34, zoom: 1.32, tx: 55, ty: -46, tz: -45 },
+        tags: ['amber', 'p9', 'p10_11', 'cam', 'p15', 'bs_plate', 'obj', 'wafer'] },
+      { id: 2, start: 17, end: 27, btnLabel: '3. DLP & DMD Mirrors', title: '3. Inside DLP Engine: 405 nm LED + DMD Tilting Mirrors', badge: '405 nm ON · ±17° Mirrors',
+        mode: 'DMD PATTERN', formula: '1080p DMD: +17° ON (Expose) / -17° OFF (Dump)',
+        beam: '405 nm UV LED ON (Cooled)', dmd: 'Tilting +17° Pass / -17° Dump', chuck: 'Wafer Ready Under Shield',
+        desc: 'Copper-cooled 405 nm UV LED shines through the glass Condenser + TIR Prism onto the gold DMD chip. Individual micromirrors tilt +17° (sending pattern through Plates 1–6) or -17° (dumping waste UV into the black Beam Dump).',
+        cam: { yaw: 0.48, pitch: 0.40, zoom: 1.48, tx: -145, ty: -50, tz: 5 },
+        tags: ['heatsink', 'uvled', 'uvdrv', 'dlp_pcb', 'tir', 'dmd', 'dump', 'p1_2', 'p3_4', 'p5', 'p6'] },
+      { id: 3, start: 27, end: 36, btnLabel: '4. Cube & 10× Lens', title: '4. Through Cutaway Cube 15 & 10× Objective onto Wafer', badge: '5.4 µm → 0.54 µm Pixel',
+        mode: '10× EXPOSURE', formula: '5.4 µm DMD / 10× = 0.54 µm/px (Abbe 0.99 µm)',
+        beam: '405 nm UV through Plate #45377', dmd: 'Maskless HDMI Pattern Active', chuck: '8 mm Working Distance · Exposed',
+        desc: 'The patterned violet UV beam passes straight through the 45° Edmund #45377 glass plate inside Cube 15, travels through Tubes 13→12→14 (RMS adapter), and shrinks 10× through the tapered Edmund Objective (#5386) onto the wafer.',
+        cam: { yaw: 0.34, pitch: 0.30, zoom: 1.56, tx: 66, ty: -48, tz: -6 },
+        tags: ['p15', 'bs_plate', 'p13_12', 'p14', 'obj', 'wafer'] },
+      { id: 4, start: 36, end: 44, btnLabel: '5. Step & Develop', title: '5. Step-and-Repeat XYZ Stage & Photoresist Clearing', badge: 'NEMA Motors · S1813 + MF-319',
+        mode: 'STEP & DEVELOP', formula: 'Field: 1.04×0.58 mm/tile · S1813 + MF-319 (~60s)',
+        beam: 'TTL Shutter Pulsed per Tile', dmd: 'Stitching Die Grid (X/Y/Z)', chuck: 'Arduino Stepping · SiO₂ Revealed',
+        desc: 'Arduino + CNC shield pulses the 3 NEMA motors to shift the stage tile-by-tile across the circular wafer, exposing ~8 s per spot. MF-319 developer then dissolves only UV-exposed S1813 areas down to SiO₂.',
+        cam: { yaw: 0.40, pitch: 0.44, zoom: 1.32, tx: 145, ty: -38, tz: -40 },
+        tags: ['arduino', 'laptop', 'stage', 'chuck', 'wafer', 'pump'] },
+      { id: 5, start: 44, end: 52, btnLabel: '6. Horizontal → Vertical', title: '6. Same Parts 1–15 Rotated 90° Vertical onto 2040 Gantry', badge: 'BVRIT V2.1+ Final Form',
+        mode: 'VERTICAL V2.1+', formula: 'Same 1–15 Tubes Rotated 90° on 2040 Tower',
+        beam: 'Vertical Downward Projection', dmd: 'Zero Wafer Gravity Slip', chuck: 'Flat Horizontal XYZ Bed',
+        desc: 'All the exact same aluminum tubes (1–15), Cube 15, Basler camera, and 10× objective clamp vertically onto a 2040 V-slot tower so the wafer lies flat on the XYZ stage with zero gravity sag or vacuum slip.',
+        cam: { yaw: 0.48, pitch: 0.28, zoom: 0.78, tx: 10, ty: -165, tz: -10 },
+        tags: ['gantry', 'dlp_pcb', 'p15', 'cam', 'obj', 'wafer', 'stage'] }
+    ];
+
+    // =========================================================================
+    // 3. STATE, THEME & COLOR SHADER
+    // =========================================================================
+    const canvas = document.getElementById('scene3d');
+    const ctx = canvas.getContext('2d');
+
+    let currentTime = 0;
+    let isPlaying = true;
+    let speed = 1.0;
+    let showLabels = true;
+    let autoCam = true;
+    let selectedCompId = null;
+    let hoveredCompId = null;
+
+    let camState = { ...CHAPTERS[0].cam };
+    let dragging = false;
+    let lastMouse = { x: 0, y: 0 };
+    let hitBoxes = [];
+
+    function readThemeColors() {
+      const s = getComputedStyle(document.documentElement);
+      const get = (v, fb) => s.getPropertyValue(v).trim() || fb;
+      return {
+        bg: get('--background', '#0f172a'),
+        card: get('--card', '#1e293b'),
+        content: get('--content', '#334155'),
+        border: get('--border', '#475569'),
+        fg: get('--foreground', '#f8fafc'),
+        muted: get('--muted-foreground', '#94a3b8'),
+        primary: get('--primary', '#3b82f6'),
+        primaryFg: get('--primary-foreground', '#ffffff'),
+        uv: '#a855f7',
+        uvBright: '#e879f9',
+        amber: '#f59e0b',
+        cyan: '#22d3ee',
+        pcb: '#b91c1c',
+        arduino: '#0284c7',
+        copper: '#d97706',
+        alu: '#cbd5e1',
+        aluDark: '#94a3b8',
+        gold: '#eab308',
+        wafer: '#6366f1',
+        dark: '#334155',
+        black: '#1e293b',
+        red: '#dc2626'
+      };
+    }
+
+    let T = readThemeColors();
+    const parseCanvas = document.createElement('canvas');
+    parseCanvas.width = 1; parseCanvas.height = 1;
+    const parseCtx = parseCanvas.getContext('2d', { willReadFrequently: true });
+    const rgbCache = new Map();
+
+    function shadeColor(cssColor, factor) {
+      let rgb = rgbCache.get(cssColor);
+      if (!rgb) {
+        parseCtx.clearRect(0, 0, 1, 1);
+        parseCtx.fillStyle = '#64748b';
+        parseCtx.fillStyle = cssColor;
+        parseCtx.fillRect(0, 0, 1, 1);
+        const d = parseCtx.getImageData(0, 0, 1, 1).data;
+        rgb = [d[0], d[1], d[2]];
+        rgbCache.set(cssColor, rgb);
+      }
+      const r = Math.min(255, Math.max(0, Math.round(rgb[0] * factor)));
+      const g = Math.min(255, Math.max(0, Math.round(rgb[1] * factor)));
+      const b = Math.min(255, Math.max(0, Math.round(rgb[2] * factor)));
+      return `rgb(${r},${g},${b})`;
+    }
+
+    window.addEventListener('themechange', () => { rgbCache.clear(); T = readThemeColors(); });
+
+    function drawRoundRect(c, x, y, w, h, r) {
+      if (typeof c.roundRect === 'function') c.roundRect(x, y, w, h, r);
+      else c.rect(x, y, w, h);
+    }
+
+    // =========================================================================
+    // 4. TRUE 3D GEOMETRY PRIMITIVES (CYLINDERS, CONES, CUTAWAY CUBES, PRISMS)
+    // =========================================================================
+    function rotAroundZ(p, pivot, angleRad) {
+      if (Math.abs(angleRad) < 1e-5) return p;
+      const dx = p[0] - pivot[0], dy = p[1] - pivot[1], dz = p[2] - pivot[2];
+      const c = Math.cos(angleRad), s = Math.sin(angleRad);
+      return [pivot[0] + dx * c - dy * s, pivot[1] + dx * s + dy * c, pivot[2] + dz];
+    }
+
+    function project3D(pt) {
+      const dx = pt[0] - camState.tx;
+      const dy = pt[1] - camState.ty;
+      const dz = pt[2] - camState.tz;
+
+      const cy = Math.cos(camState.yaw), sy = Math.sin(camState.yaw);
+      const cp = Math.cos(camState.pitch), sp = Math.sin(camState.pitch);
+
+      const x1 = dx * cy - dz * sy;
+      const z1 = dx * sy + dz * cy;
+      const y2 = dy * cp - z1 * sp;
+      const z2 = dy * sp + z1 * cp;
+
+      const fov = 720 * camState.zoom;
+      const scale = fov / Math.max(120, 640 + z2);
+      return {
+        x: canvas.width * 0.5 + x1 * scale,
+        y: canvas.height * 0.56 + y2 * scale,
+        z: z2,
+        scale
+      };
+    }
+
+    function recordHit(comp, pVerts) {
+      if (!comp || pVerts.length === 0) return;
+      let minX = 9999, maxX = -9999, minY = 9999, maxY = -9999, zSum = 0;
+      for (const v of pVerts) {
+        if (v.x < minX) minX = v.x;
+        if (v.x > maxX) maxX = v.x;
+        if (v.y < minY) minY = v.y;
+        if (v.y > maxY) maxY = v.y;
+        zSum += v.z;
+      }
+      hitBoxes.push({ id: comp.id, x0: minX, y0: minY, x1: maxX, y1: maxY, z: zSum / pVerts.length });
+    }
+
+    function pushBox(drawList, comp, center, size, baseColor, highlight, pivot, ang, alpha = 1.0, strokeOverride = null) {
+      const [hx, hy, hz] = [size[0] * 0.5, size[1] * 0.5, size[2] * 0.5];
+      const [cx, cy, cz] = center;
+      const pVerts = [
+        [cx - hx, cy - hy, cz - hz], [cx + hx, cy - hy, cz - hz],
+        [cx + hx, cy + hy, cz - hz], [cx - hx, cy + hy, cz - hz],
+        [cx - hx, cy - hy, cz + hz], [cx + hx, cy - hy, cz + hz],
+        [cx + hx, cy + hy, cz + hz], [cx - hx, cy + hy, cz + hz]
+      ].map(v => project3D(rotAroundZ(v, pivot, ang)));
+
+      recordHit(comp, pVerts);
+
+      const faces = [
+        { idx: [0, 1, 2, 3], shade: 0.72 },
+        { idx: [4, 5, 6, 7], shade: 0.96 },
+        { idx: [0, 1, 5, 4], shade: 1.14 },
+        { idx: [3, 2, 6, 7], shade: 0.56 },
+        { idx: [0, 3, 7, 4], shade: 0.84 },
+        { idx: [1, 2, 6, 5], shade: 0.90 }
+      ];
+      faces.forEach(f => {
+        const pts = f.idx.map(i => pVerts[i]);
+        drawList.push({
+          z: (pts[0].z + pts[1].z + pts[2].z + pts[3].z) * 0.25,
+          draw: () => {
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.beginPath();
+            ctx.moveTo(pts[0].x, pts[0].y);
+            ctx.lineTo(pts[1].x, pts[1].y);
+            ctx.lineTo(pts[2].x, pts[2].y);
+            ctx.lineTo(pts[3].x, pts[3].y);
+            ctx.closePath();
+            ctx.fillStyle = shadeColor(baseColor, f.shade);
+            ctx.fill();
+            ctx.lineWidth = highlight ? 2.0 : 0.8;
+            ctx.strokeStyle = highlight ? T.primary : (strokeOverride || 'rgba(15,23,42,0.45)');
+            ctx.stroke();
+            ctx.restore();
+          }
+        });
+      });
+    }
+
+    // True 3D Cylinder / Tapered Cone along 'x', 'y', or 'z' axis
+    function pushCylinder(drawList, comp, center, r1, r2, length, axis, color, highlight, pivot, ang, segments = 14, alpha = 1.0, bandColor = null) {
+      const half = length * 0.5;
+      const ringA = [];
+      const ringB = [];
+      for (let i = 0; i < segments; i++) {
+        const a = (i / segments) * Math.PI * 2;
+        const ca = Math.cos(a), sa = Math.sin(a);
+        let pA, pB;
+        if (axis === 'x') {
+          pA = [center[0] - half, center[1] + ca * r1, center[2] + sa * r1];
+          pB = [center[0] + half, center[1] + ca * r2, center[2] + sa * r2];
+        } else if (axis === 'z') {
+          pA = [center[0] + ca * r1, center[1] + sa * r1, center[2] - half];
+          pB = [center[0] + ca * r2, center[1] + sa * r2, center[2] + half];
+        } else {
+          pA = [center[0] + ca * r1, center[1] - half, center[2] + sa * r1];
+          pB = [center[0] + ca * r2, center[1] + half, center[2] + sa * r2];
+        }
+        ringA.push(project3D(rotAroundZ(pA, pivot, ang)));
+        ringB.push(project3D(rotAroundZ(pB, pivot, ang)));
+      }
+
+      recordHit(comp, [...ringA, ...ringB]);
+
+      // Side quads with cylindrical specular shading
+      for (let i = 0; i < segments; i++) {
+        const j = (i + 1) % segments;
+        const midAngle = ((i + 0.5) / segments) * Math.PI * 2;
+        const shade = 0.72 + 0.38 * Math.cos(midAngle + 0.6);
+        const pts = [ringA[i], ringA[j], ringB[j], ringB[i]];
+        drawList.push({
+          z: (pts[0].z + pts[1].z + pts[2].z + pts[3].z) * 0.25,
+          draw: () => {
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.beginPath();
+            ctx.moveTo(pts[0].x, pts[0].y);
+            ctx.lineTo(pts[1].x, pts[1].y);
+            ctx.lineTo(pts[2].x, pts[2].y);
+            ctx.lineTo(pts[3].x, pts[3].y);
+            ctx.closePath();
+            ctx.fillStyle = shadeColor(color, shade);
+            ctx.fill();
+            if (highlight) {
+              ctx.strokeStyle = T.primary;
+              ctx.lineWidth = 1.4;
+              ctx.stroke();
+            } else {
+              ctx.strokeStyle = 'rgba(15,23,42,0.16)';
+              ctx.lineWidth = 0.5;
+              ctx.stroke();
+            }
+            ctx.restore();
+          }
+        });
+      }
+
+      // Two end caps
+      [
+        { ring: ringA, shade: 0.88, capCol: bandColor || color },
+        { ring: ringB, shade: 1.06, capCol: bandColor || color }
+      ].forEach(c => {
+        const zAvg = c.ring.reduce((s, p) => s + p.z, 0) / c.ring.length;
+        drawList.push({
+          z: zAvg,
+          draw: () => {
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.beginPath();
+            ctx.moveTo(c.ring[0].x, c.ring[0].y);
+            for (let i = 1; i < c.ring.length; i++) ctx.lineTo(c.ring[i].x, c.ring[i].y);
+            ctx.closePath();
+            ctx.fillStyle = shadeColor(c.capCol, c.shade);
+            ctx.fill();
+            ctx.strokeStyle = highlight ? T.primary : 'rgba(15,23,42,0.45)';
+            ctx.lineWidth = highlight ? 1.8 : 0.8;
+            ctx.stroke();
+            ctx.restore();
+          }
+        });
+      });
+    }
+
+    function pushCurveWire(drawList, pts3D, color, width, dash, animPhase = null) {
+      const sPts = pts3D.map(project3D);
+      const avgZ = sPts.reduce((s, p) => s + p.z, 0) / sPts.length - 4;
+      drawList.push({
+        z: avgZ,
+        draw: () => {
+          ctx.save();
+          if (dash) ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = width;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.beginPath();
+          ctx.moveTo(sPts[0].x, sPts[0].y);
+          for (let i = 1; i < sPts.length; i++) ctx.lineTo(sPts[i].x, sPts[i].y);
+          ctx.stroke();
+          if (animPhase !== null && sPts.length >= 2) {
+            ctx.setLineDash([]);
+            const segIdx = Math.min(sPts.length - 2, Math.floor(animPhase * (sPts.length - 1)));
+            const segU = (animPhase * (sPts.length - 1)) - segIdx;
+            const px = lerp(sPts[segIdx].x, sPts[segIdx + 1].x, segU);
+            const py = lerp(sPts[segIdx].y, sPts[segIdx + 1].y, segU);
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath(); ctx.arc(px, py, 3, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = color; ctx.lineWidth = 1.5; ctx.stroke();
+          }
+          ctx.restore();
+        }
+      });
+    }
+
+    function pushRay(drawList, a, b, color, width, pivotA, angA, pivotB, angB, animatePhase, dashed = false) {
+      const s1 = project3D(rotAroundZ(a, pivotA, angA));
+      const s2 = project3D(rotAroundZ(b, pivotB, angB));
+      drawList.push({
+        z: (s1.z + s2.z) * 0.5 - 10,
+        draw: () => {
+          ctx.save();
+          if (dashed) ctx.setLineDash([5, 4]);
+          ctx.strokeStyle = color;
+          ctx.lineWidth = width;
+          ctx.beginPath(); ctx.moveTo(s1.x, s1.y); ctx.lineTo(s2.x, s2.y); ctx.stroke();
+          ctx.setLineDash([]);
+          for (let k = 0; k < 2; k++) {
+            const u = (animatePhase + k * 0.5) % 1.0;
+            const px = s1.x + (s2.x - s1.x) * u;
+            const py = s1.y + (s2.y - s1.y) * u;
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath(); ctx.arc(px, py, Math.max(2.2, width * 0.85), 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = color; ctx.lineWidth = 1.4; ctx.stroke();
+          }
+          ctx.restore();
+        }
+      });
+    }
+
+    function lerp(a, b, f) { return a + (b - a) * f; }
+    function getChapter(t) {
+      for (const ch of CHAPTERS) if (t >= ch.start && t < ch.end) return ch;
+      return CHAPTERS[CHAPTERS.length - 1];
+    }
+
+    // =========================================================================
+    // 5. REALISTIC HARDWARE COMPONENT BUILDERS
+    // =========================================================================
+    function renderComponentGeometry(drawList, comp, basePos, isFocused, pivot, ang, alpha, t, ch, liftY, optAngle, stageRot, stageShift, gantryAlpha) {
+      const id = comp.id;
+      const p = basePos;
+
+      switch (id) {
+        case 'psu': {
+          pushBox(drawList, comp, p, [70, 26, 42], T.black, isFocused, pivot, ang, alpha);
+          pushBox(drawList, null, [p[0] + 24, p[1] - 13, p[2] - 12], [6, 3, 6], '#22c55e', false, pivot, ang, alpha); // Power LED
+          break;
+        }
+        case 'heatsink': {
+          // Copper base + 5 vertical copper fins + black cooling fan on left
+          pushBox(drawList, comp, [p[0] + 6, p[1], p[2]], [10, 34, 34], T.copper, isFocused, pivot, ang, alpha);
+          for (let zf = -12; zf <= 12; zf += 6) {
+            pushBox(drawList, null, [p[0] - 6, p[1], p[2] + zf], [16, 32, 2.5], T.copper, isFocused, pivot, ang, alpha);
+          }
+          pushCylinder(drawList, null, [p[0] - 16, p[1], p[2]], 13, 13, 6, 'x', T.black, false, pivot, ang, 12, alpha, T.dark);
+          break;
+        }
+        case 'uvled': {
+          // Star MCPCB + glowing violet 405nm dome lens
+          pushCylinder(drawList, comp, [p[0] - 4, p[1], p[2]], 13, 13, 4, 'x', '#f1f5f9', isFocused, pivot, ang, 12, alpha);
+          pushCylinder(drawList, null, [p[0] + 2, p[1], p[2]], 8, 4, 8, 'x', T.uv, isFocused, pivot, ang, 12, 0.95, T.uvBright);
+          break;
+        }
+        case 'uvdrv': {
+          pushBox(drawList, comp, p, [44, 18, 32], T.arduino, isFocused, pivot, ang, alpha);
+          pushCylinder(drawList, null, [p[0] - 10, p[1] - 11, p[2]], 5, 5, 8, 'y', T.black, false, pivot, ang, 10, alpha);
+          break;
+        }
+        case 'dlp_pcb': {
+          // Red TI DLPDLCR471TPEVM PCB + black IC heatsink + cooling fan + HDMI port + optical housing beneath
+          pushBox(drawList, null, [p[0], p[1] + 38, p[2]], [98, 48, 72], T.black, isFocused, pivot, ang, alpha * 0.45); // translucent lower optical housing
+          pushBox(drawList, comp, p, [114, 7, 88], T.pcb, isFocused, pivot, ang, alpha);
+          pushBox(drawList, null, [p[0] - 18, p[1] - 9, p[2] - 12], [24, 12, 24], T.black, false, pivot, ang, alpha); // TI IC heatsink
+          pushCylinder(drawList, null, [p[0] + 24, p[1] - 8, p[2] + 10], 14, 14, 9, 'y', T.black, false, pivot, ang, 12, alpha); // Fan
+          pushBox(drawList, null, [p[0] - 46, p[1] - 6, p[2] + 34], [18, 7, 14], T.alu, false, pivot, ang, alpha); // HDMI port
+          break;
+        }
+        case 'tir': {
+          // Round glass condenser lens + triangular TIR prism
+          pushCylinder(drawList, comp, [p[0] - 12, p[1], p[2]], 15, 15, 6, 'x', '#38bdf8', isFocused, pivot, ang, 14, 0.72);
+          pushBox(drawList, null, [p[0] + 8, p[1], p[2]], [22, 28, 28], '#7dd3fc', isFocused, pivot, ang, 0.55);
+          break;
+        }
+        case 'dmd': {
+          // Gold-ceramic DMD frame + 3x3 array of shiny tilting micromirrors
+          pushBox(drawList, comp, p, [6, 34, 42], T.gold, isFocused, pivot, ang, alpha);
+          const flip = Math.sin(t * 5) > 0 ? 1 : -1;
+          for (let my = -10; my <= 10; my += 10) {
+            for (let mz = -12; mz <= 12; mz += 12) {
+              const mCenter = [p[0] + 5, p[1] + my, p[2] + mz];
+              const localTilt = ((my + mz) % 20 === 0 ? 0.34 : -0.34) * flip;
+              const cT = Math.cos(localTilt), sT = Math.sin(localTilt);
+              const pts = [
+                [-1, -3.5, -4], [1, -3.5, -4], [1, 3.5, -4], [-1, 3.5, -4],
+                [-1, -3.5, 4],  [1, -3.5, 4],  [1, 3.5, 4],  [-1, 3.5, 4]
+              ].map(([lx, ly, lz]) => project3D(rotAroundZ([mCenter[0] + lx * cT - ly * sT, mCenter[1] + lx * sT + ly * cT, mCenter[2] + lz], pivot, ang)));
+              const face = [pts[4], pts[5], pts[6], pts[7]];
+              drawList.push({
+                z: (face[0].z + face[1].z + face[2].z + face[3].z) * 0.25 - 4,
+                draw: () => {
+                  ctx.fillStyle = (my + mz) % 20 === 0 ? '#e0e7ff' : '#475569';
+                  ctx.strokeStyle = T.primary;
+                  ctx.lineWidth = 0.8;
+                  ctx.beginPath();
+                  ctx.moveTo(face[0].x, face[0].y);
+                  face.slice(1).forEach(q => ctx.lineTo(q.x, q.y));
+                  ctx.closePath(); ctx.fill(); ctx.stroke();
+                }
+              });
+            }
+          }
+          break;
+        }
+        case 'dump': {
+          pushBox(drawList, comp, p, [26, 22, 22], '#0f172a', isFocused, pivot, ang, alpha, '#475569');
+          break;
+        }
+        case 'p1_2': {
+          // Square DLP mounting plate + round adapter collar
+          pushBox(drawList, comp, [p[0] - 4, p[1], p[2]], [7, 46, 46], T.alu, isFocused, pivot, ang, alpha);
+          pushCylinder(drawList, null, [p[0] + 4, p[1], p[2]], 17, 17, 9, 'x', T.aluDark, isFocused, pivot, ang, 14, alpha);
+          break;
+        }
+        case 'p3_4': {
+          // Fixed spacer + wider knurled friction coupler ring
+          pushCylinder(drawList, comp, [p[0] - 6, p[1], p[2]], 15, 15, 14, 'x', T.alu, isFocused, pivot, ang, 14, alpha);
+          pushCylinder(drawList, null, [p[0] + 6, p[1], p[2]], 18, 18, 14, 'x', T.aluDark, isFocused, pivot, ang, 14, alpha);
+          break;
+        }
+        case 'p5': {
+          // Adjustable threaded barrel + 5b lock ring (visible machined thread bands)
+          pushCylinder(drawList, comp, p, 14, 14, 28, 'x', T.aluDark, isFocused, pivot, ang, 14, alpha);
+          for (let tx = -8; tx <= 8; tx += 5) {
+            pushCylinder(drawList, null, [p[0] + tx, p[1], p[2]], 15.2, 15.2, 2, 'x', T.alu, false, pivot, ang, 14, alpha);
+          }
+          break;
+        }
+        case 'p6': {
+          pushCylinder(drawList, comp, p, 16, 16, 20, 'x', T.alu, isFocused, pivot, ang, 14, alpha);
+          break;
+        }
+        case 'p15': {
+          // Cutaway open-frame aluminum beamsplitter cube (4 corner pillars + top/bottom plates so 45° glass inside is clearly visible!)
+          const cs = 20;
+          const post = 5;
+          [[-cs, -cs], [cs, -cs], [-cs, cs], [cs, cs]].forEach(([px, pz]) => {
+            pushBox(drawList, comp, [p[0] + px, p[1], p[2] + pz], [post, 42, post], T.aluDark, isFocused, pivot, ang, alpha);
+          });
+          pushBox(drawList, null, [p[0], p[1] - 20, p[2]], [44, 4, 44], T.alu, isFocused, pivot, ang, alpha);
+          pushBox(drawList, null, [p[0], p[1] + 20, p[2]], [44, 4, 44], T.alu, isFocused, pivot, ang, alpha);
+          break;
+        }
+        case 'bs_plate': {
+          // Translucent cyan 45° glass plate inside Cube 15
+          const pA = rotAroundZ([p[0] - 15, p[1] - 14, p[2] + 15], pivot, ang);
+          const pB = rotAroundZ([p[0] + 15, p[1] - 14, p[2] - 15], pivot, ang);
+          const pC = rotAroundZ([p[0] + 15, p[1] + 14, p[2] - 15], pivot, ang);
+          const pD = rotAroundZ([p[0] - 15, p[1] + 14, p[2] + 15], pivot, ang);
+          const sp = [pA, pB, pC, pD].map(project3D);
+          recordHit(comp, sp);
+          drawList.push({
+            z: sp.reduce((s, q) => s + q.z, 0) * 0.25 - 2,
+            draw: () => {
+              ctx.save();
+              ctx.globalAlpha = 0.65;
+              ctx.fillStyle = T.cyan;
+              ctx.strokeStyle = isFocused ? T.primary : '#e0f2fe';
+              ctx.lineWidth = isFocused ? 2.5 : 1.5;
+              ctx.beginPath();
+              ctx.moveTo(sp[0].x, sp[0].y);
+              sp.slice(1).forEach(q => ctx.lineTo(q.x, q.y));
+              ctx.closePath(); ctx.fill(); ctx.stroke();
+              ctx.restore();
+            }
+          });
+          break;
+        }
+        case 'p7_8': {
+          pushCylinder(drawList, comp, [p[0], p[1], p[2] + 6], 15, 15, 16, 'z', T.alu, isFocused, pivot, ang, 14, alpha);
+          pushCylinder(drawList, null, [p[0], p[1], p[2] - 8], 18, 18, 16, 'z', T.aluDark, isFocused, pivot, ang, 14, alpha);
+          break;
+        }
+        case 'p9': {
+          pushCylinder(drawList, comp, p, 14, 14, 28, 'z', T.aluDark, isFocused, pivot, ang, 14, alpha);
+          for (let tz = -8; tz <= 8; tz += 5) {
+            pushCylinder(drawList, null, [p[0], p[1], p[2] + tz], 15.2, 15.2, 2, 'z', T.alu, false, pivot, ang, 14, alpha);
+          }
+          break;
+        }
+        case 'p10_11': {
+          pushCylinder(drawList, comp, [p[0], p[1], p[2] + 5], 16, 16, 14, 'z', T.alu, isFocused, pivot, ang, 14, alpha);
+          pushCylinder(drawList, null, [p[0], p[1], p[2] - 6], 14, 12, 10, 'z', T.aluDark, isFocused, pivot, ang, 14, alpha);
+          break;
+        }
+        case 'amber': {
+          // Amber LED + collimator tube + 450nm longpass glass window
+          pushCylinder(drawList, comp, p, 8, 8, 14, 'x', T.amber, isFocused, pivot, ang, 12, alpha, '#fde68a');
+          break;
+        }
+        case 'cam': {
+          // Authentic Basler Ace square machined body + C-mount lens collar + rear USB3 connector
+          pushBox(drawList, comp, p, [32, 32, 34], '#cbd5e1', isFocused, pivot, ang, alpha);
+          pushCylinder(drawList, null, [p[0], p[1], p[2] + 20], 12, 12, 8, 'z', T.black, false, pivot, ang, 12, alpha);
+          pushBox(drawList, null, [p[0], p[1], p[2] - 20], [12, 10, 6], T.arduino, false, pivot, ang, alpha); // USB3 jack
+          break;
+        }
+        case 'p13_12': {
+          pushCylinder(drawList, comp, p, 15, 15, 30, 'x', T.alu, isFocused, pivot, ang, 14, alpha);
+          break;
+        }
+        case 'p14': {
+          pushCylinder(drawList, comp, p, 15, 12, 12, 'x', T.aluDark, isFocused, pivot, ang, 14, alpha);
+          break;
+        }
+        case 'obj': {
+          // Authentic Edmund 10x DIN Plan Objective: silver upper barrel + yellow 10x color band + black grip + tapered chrome tip + glass lens!
+          pushCylinder(drawList, comp, [p[0] - 12, p[1], p[2]], 13, 13, 16, 'x', '#e2e8f0', isFocused, pivot, ang, 14, alpha);
+          pushCylinder(drawList, null, [p[0] - 2, p[1], p[2]], 13.5, 13.5, 4, 'x', '#eab308', false, pivot, ang, 14, alpha); // Yellow 10x DIN ring!
+          pushCylinder(drawList, null, [p[0] + 6, p[1], p[2]], 12.5, 12.5, 12, 'x', T.black, isFocused, pivot, ang, 14, alpha);
+          pushCylinder(drawList, null, [p[0] + 17, p[1], p[2]], 11, 5.5, 12, 'x', '#cbd5e1', isFocused, pivot, ang, 14, alpha, '#38bdf8');
+          break;
+        }
+        case 'wafer': {
+          // Thin circular silicon wafer disc with oxide sheen
+          pushCylinder(drawList, comp, p, 27, 27, 4, 'x', T.wafer, isFocused, pivot, ang, 20, alpha, '#818cf8');
+          break;
+        }
+        case 'chuck': {
+          // Round black Delrin/aluminum vacuum chuck + rubber O-ring
+          pushCylinder(drawList, comp, p, 21, 21, 14, 'x', T.black, isFocused, pivot, ang, 16, alpha);
+          pushCylinder(drawList, null, [p[0] - 8, p[1], p[2]], 18, 18, 2.5, 'x', T.dark, false, pivot, ang, 16, alpha);
+          break;
+        }
+        case 'pump': {
+          // Cylindrical silver DC motor + red mounting bracket + brass air fitting
+          pushBox(drawList, comp, [p[0], p[1] + 4, p[2]], [38, 20, 26], T.red, isFocused, pivot, ang, alpha);
+          pushCylinder(drawList, null, [p[0] - 6, p[1] - 4, p[2]], 11, 11, 28, 'x', T.alu, isFocused, pivot, ang, 12, alpha);
+          pushCylinder(drawList, null, [p[0] + 14, p[1] - 6, p[2] - 6], 4, 4, 10, 'z', T.gold, false, pivot, ang, 10, alpha);
+          break;
+        }
+        case 'stage': {
+          // 3 stacked aluminum linear stage plates + leadscrews + 3 black NEMA stepper motors!
+          pushBox(drawList, comp, [p[0], p[1] + 22, p[2]], [66, 10, 66], T.aluDark, isFocused, pivot, ang, alpha);
+          pushBox(drawList, null, [p[0] - 4, p[1] + 8, p[2]], [56, 10, 56], T.alu, isFocused, pivot, ang, alpha);
+          pushBox(drawList, null, [p[0] - 10, p[1] - 6, p[2]], [46, 10, 46], T.aluDark, isFocused, pivot, ang, alpha);
+          // 3 NEMA motors (Z/X/Y) + chrome shafts
+          pushBox(drawList, null, [p[0] + 46, p[1] + 10, p[2]], [24, 24, 24], T.black, isFocused, pivot, ang, alpha);
+          pushBox(drawList, null, [p[0], p[1] + 16, p[2] - 48], [24, 24, 24], T.black, isFocused, pivot, ang, alpha);
+          pushBox(drawList, null, [p[0], p[1] - 18, p[2] + 38], [22, 22, 22], T.black, isFocused, pivot, ang, alpha);
+          pushCylinder(drawList, null, [p[0] + 24, p[1] + 10, p[2]], 3, 3, 24, 'x', T.alu, false, pivot, ang, 8, alpha);
+          break;
+        }
+        case 'arduino': {
+          // Blue Arduino Uno + Red CNC Shield + 3 colorful stepper drivers
+          pushBox(drawList, comp, [p[0], p[1] + 5, p[2]], [64, 6, 44], T.arduino, isFocused, pivot, ang, alpha);
+          pushBox(drawList, null, [p[0] + 2, p[1] - 3, p[2]], [56, 5, 40], T.pcb, isFocused, pivot, ang, alpha);
+          [-16, 0, 16].forEach(dx => {
+            pushBox(drawList, null, [p[0] + dx, p[1] - 9, p[2]], [11, 6, 14], T.alu, false, pivot, ang, alpha);
+          });
+          break;
+        }
+        case 'laptop': {
+          // Sleek dark base + angled open laptop display showing live wafer crosshair & pattern!
+          pushBox(drawList, comp, p, [96, 6, 66], T.black, isFocused, pivot, ang, alpha);
+          pushBox(drawList, null, [p[0], p[1] - 3.5, p[2] + 4], [80, 1, 36], '#475569', false, pivot, ang, alpha); // Keyboard
+          // Angled open lid facing front-left toward viewer
+          const lidVerts = [
+            [p[0] - 48, p[1] - 3, p[2] - 33], [p[0] + 48, p[1] - 3, p[2] - 33],
+            [p[0] + 48, p[1] - 58, p[2] - 52], [p[0] - 48, p[1] - 58, p[2] - 52]
+          ].map(project3D);
+          recordHit(comp, lidVerts);
+          drawList.push({
+            z: lidVerts.reduce((s, q) => s + q.z, 0) * 0.25,
+            draw: () => {
+              ctx.save();
+              ctx.globalAlpha = alpha;
+              ctx.fillStyle = '#0f172a';
+              ctx.strokeStyle = isFocused ? T.primary : '#64748b';
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(lidVerts[0].x, lidVerts[0].y);
+              lidVerts.slice(1).forEach(q => ctx.lineTo(q.x, q.y));
+              ctx.closePath(); ctx.fill(); ctx.stroke();
+              // Mini crosshair UI on laptop screen
+              const mx = (lidVerts[0].x + lidVerts[2].x) * 0.5;
+              const my = (lidVerts[0].y + lidVerts[2].y) * 0.5;
+              ctx.strokeStyle = ch.id === 1 ? T.amber : T.uvBright;
+              ctx.lineWidth = 1.2;
+              ctx.beginPath(); ctx.arc(mx, my, 8, 0, Math.PI * 2); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(mx - 12, my); ctx.lineTo(mx + 12, my); ctx.moveTo(mx, my - 10); ctx.lineTo(mx, my + 10); ctx.stroke();
+              ctx.restore();
+            }
+          });
+          break;
+        }
+        case 'shield': {
+          pushBox(drawList, comp, p, [92, 58, 5], T.amber, isFocused, pivot, ang, 0.26, T.amber);
+          break;
+        }
+        case 'gantry': {
+          // 2040 aluminum V-slot upright + horizontal cantilever arm + collar clamp
+          pushBox(drawList, comp, [6, -155, 78], [26, 310, 26], T.black, isFocused, [0, 0, 0], 0, gantryAlpha, '#64748b');
+          pushBox(drawList, null, [6, -155, 40], [24, 22, 78], T.black, isFocused, [0, 0, 0], 0, gantryAlpha, '#64748b');
+          break;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 6. MAIN FRAME RENDERER
+    // =========================================================================
+    function renderFrame(t) {
+      const ch = getChapter(t);
+      const localT = (t - ch.start) / Math.max(0.1, ch.end - ch.start);
+
+      if (autoCam && !dragging) {
+        const targetCam = selectedCompId
+          ? (() => {
+              const sc = COMPONENTS.find(c => c.id === selectedCompId);
+              return sc ? { yaw: 0.44, pitch: 0.36, zoom: 1.45, tx: sc.pos[0], ty: sc.pos[1], tz: sc.pos[2] } : ch.cam;
+            })()
+          : ch.cam;
+        const smooth = 0.08;
+        camState.yaw = lerp(camState.yaw, targetCam.yaw + Math.sin(t * 0.4) * 0.035, smooth);
+        camState.pitch = lerp(camState.pitch, targetCam.pitch, smooth);
+        camState.zoom = lerp(camState.zoom, targetCam.zoom, smooth);
+        camState.tx = lerp(camState.tx, targetCam.tx, smooth);
+        camState.ty = lerp(camState.ty, targetCam.ty, smooth);
+        camState.tz = lerp(camState.tz, targetCam.tz, smooth);
+      }
+
+      // Chapter 6 horizontal -> vertical 90 deg rotation around Cube 15
+      const optPivot = [6, -48, 0];
+      let optAngle = 0;
+      let stageRot = 0;
+      let stageShift = [0, 0, 0];
+      let gantryAlpha = 0.14;
+
+      if (ch.id === 5) {
+        const ease = Math.min(1, Math.max(0, (localT - 0.12) / 0.68));
+        const smoothEase = ease * ease * (3 - 2 * ease);
+        optAngle = smoothEase * (Math.PI * 0.5);
+        stageRot = smoothEase * (Math.PI * 0.5);
+        gantryAlpha = 0.15 + smoothEase * 0.85;
+      }
+
+      if (ch.id === 4) {
+        const stepIdx = Math.floor(localT * 4);
+        stageShift = [0, (stepIdx % 2) * 10 - 5, Math.floor(stepIdx / 2) * 14 - 7];
+      }
+
+      ctx.fillStyle = T.bg;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const drawList = [];
+      hitBoxes = [];
+
+      // Optical bench tabletop slab
+      pushBox(drawList, null, [0, 10, 0], [740, 14, 480], T.content, false, [0, 0, 0], 0, 0.95);
+      for (let gx = -320; gx <= 320; gx += 64) {
+        const a = project3D([gx, 2, -220]);
+        const b = project3D([gx, 2, 220]);
+        drawList.push({
+          z: 999,
+          draw: () => {
+            ctx.strokeStyle = 'rgba(148,163,184,0.12)';
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          }
+        });
+      }
+
+      const liftY = ch.id === 5 ? -(optAngle / (Math.PI * 0.5)) * 105 : 0;
+      const liftedPivot = [optPivot[0], optPivot[1] + liftY, optPivot[2]];
+
+      const isOpticalGroup = (id) => [
+        'uvled', 'heatsink', 'dlp_pcb', 'tir', 'dmd', 'dump',
+        'p1_2', 'p3_4', 'p5', 'p6', 'p15', 'bs_plate',
+        'p7_8', 'p9', 'p10_11', 'amber', 'cam', 'p13_12', 'p14', 'obj'
+      ].includes(id);
+      const isWaferStage = (id) => ['wafer', 'chuck'].includes(id);
+
+      for (const comp of COMPONENTS) {
+        if (comp.id === 'gantry' && gantryAlpha < 0.25 && selectedCompId !== 'gantry' && ch.id !== 5) continue;
+
+        const isFocused = selectedCompId
+          ? comp.id === selectedCompId
+          : (hoveredCompId ? comp.id === hoveredCompId : ch.tags.includes(comp.id));
+        const alpha = selectedCompId
+          ? (comp.id === selectedCompId ? 1.0 : 0.35)
+          : (comp.id === 'p15' ? 0.95 : (comp.id === 'gantry' ? gantryAlpha : (isFocused ? 1.0 : 0.85)));
+
+        let pos = [...comp.pos];
+        let pivot = [0, 0, 0];
+        let ang = 0;
+
+        if (isOpticalGroup(comp.id)) {
+          pos[1] += liftY;
+          pivot = liftedPivot;
+          ang = optAngle;
+        } else if (isWaferStage(comp.id)) {
+          const f = optAngle / (Math.PI * 0.5);
+          if (f > 0.01) {
+            const targetPos = comp.id === 'wafer' ? [6, -30, 0] : [6, -18, 0];
+            pos = [lerp(comp.pos[0], targetPos[0], f), lerp(comp.pos[1], targetPos[1], f), lerp(comp.pos[2], targetPos[2], f)];
+            pivot = pos;
+            ang = stageRot;
+          } else {
+            pos = [pos[0] + stageShift[0], pos[1] + stageShift[1], pos[2] + stageShift[2]];
+          }
+        } else if (comp.id === 'stage') {
+          const f = optAngle / (Math.PI * 0.5);
+          pos = [lerp(comp.pos[0], 6, f) + stageShift[0], lerp(comp.pos[1], -6, f) + stageShift[1], comp.pos[2] + stageShift[2]];
+        }
+
+        renderComponentGeometry(drawList, comp, pos, isFocused, pivot, ang, alpha, t, ch, liftY, optAngle, stageRot, stageShift, gantryAlpha);
+      }
+
+      // =======================================================================
+      // 7. REALISTIC FLEXIBLE CABLES, BLUE VACUUM HOSE & ANIMATED RAYS
+      // =======================================================================
+      const phase = (t * 0.85) % 1.0;
+
+      // Blue curved pneumatic vacuum hose (Chuck -> Mini Pump)
+      if (ch.id < 5) {
+        pushCurveWire(drawList, [
+          [168, -48 + stageShift[1], stageShift[2]],
+          [185, -30, 55],
+          [200, -14, 95],
+          [215, -24, 122]
+        ], '#38bdf8', 3.0, false, (1 - phase + 1) % 1);
+      }
+
+      // Black USB3 cable (Basler Camera -> Host Laptop)
+      const camWorld = rotAroundZ([6, -48 + liftY, -162], liftedPivot, optAngle);
+      pushCurveWire(drawList, [
+        camWorld,
+        [45, -16, -162],
+        [104, -10, -168]
+      ], '#475569', 2.2, false, ch.id === 1 ? phase : null);
+
+      // HDMI ribbon cable (Host Laptop -> Red TI DLP PCB)
+      const dlpWorld = rotAroundZ([-222, -92 + liftY, 34], liftedPivot, optAngle);
+      pushCurveWire(drawList, [
+        [104, -10, -145],
+        [-20, -10, -110],
+        [-140, -12, -55],
+        dlpWorld
+      ], T.primary, 2.0, true, ch.id >= 2 ? phase : null);
+
+      // USB Serial + Motor Harness (Laptop -> Arduino -> Stage)
+      pushCurveWire(drawList, [[104, -10, -168], [-16, -12, -155]], T.arduino, 2.2, false, (ch.id === 0 || ch.id === 4) ? phase : null);
+      pushCurveWire(drawList, [[-16, -14, -155], [100, -6, -85], [214, -26, -48]], T.copper, 2.0, true, ch.id === 4 ? phase : null);
+
+      // Chapter 2: Amber Safelight Ray (Amber LED -> Plate #45377 -> 10x Obj -> Wafer -> Back to Basler Cam)
+      if (ch.id === 1) {
+        pushRay(drawList, [34, -48 + liftY, -72], [6, -48 + liftY, -72], T.amber, 2.6, liftedPivot, optAngle, liftedPivot, optAngle, phase);
+        pushRay(drawList, [6, -48 + liftY, -72], [6, -48 + liftY, 0], T.amber, 2.6, liftedPivot, optAngle, liftedPivot, optAngle, phase);
+        pushRay(drawList, [6, -48 + liftY, 0], [148, -48 + liftY, 0], T.amber, 2.8, liftedPivot, optAngle, liftedPivot, optAngle, phase);
+        // Reflected return image from Wafer back up into Basler Camera!
+        pushRay(drawList, [148, -44 + liftY, 0], [6, -44 + liftY, 0], '#fbbf24', 2.4, liftedPivot, optAngle, liftedPivot, optAngle, phase, true);
+        pushRay(drawList, [6, -44 + liftY, 0], [6, -44 + liftY, -142], '#fbbf24', 2.8, liftedPivot, optAngle, liftedPivot, optAngle, phase);
+      }
+
+      // Chapters 3–6: 405 nm UV Ray Propagation
+      if (ch.id >= 2) {
+        pushRay(drawList, [-222, -48 + liftY, 0], [-150, -48 + liftY, 0], T.uv, 3.2, liftedPivot, optAngle, liftedPivot, optAngle, phase);
+        pushRay(drawList, [-150, -48 + liftY, 0], [-150, -18 + liftY, 46], '#64748b', 2.0, liftedPivot, optAngle, liftedPivot, optAngle, phase, true);
+        pushRay(drawList, [-150, -48 + liftY, 0], [6, -48 + liftY, 0], T.uvBright, 3.4, liftedPivot, optAngle, liftedPivot, optAngle, phase);
+
+        if (ch.id >= 3) {
+          const waferTarget = ch.id === 5
+            ? [lerp(148, 6, optAngle / (Math.PI * 0.5)), lerp(-48, -32, optAngle / (Math.PI * 0.5)), 0]
+            : [148 + stageShift[0], -48 + stageShift[1], stageShift[2]];
+
+          pushRay(drawList, [6, -48 + liftY, 0], [96, -48 + liftY, 0], T.uvBright, 3.0, liftedPivot, optAngle, liftedPivot, optAngle, phase);
+          pushRay(drawList, [96, -48 + liftY, 0], waferTarget, T.uvBright, 2.5, liftedPivot, optAngle, [0, 0, 0], 0, phase);
+
+          const dotPt = project3D(waferTarget);
+          drawList.push({
+            z: dotPt.z - 22,
+            draw: () => {
+              const pulse = 5 + Math.sin(t * 8) * 2;
+              const grad = ctx.createRadialGradient(dotPt.x, dotPt.y, 1, dotPt.x, dotPt.y, pulse * 2.5);
+              grad.addColorStop(0, '#ffffff');
+              grad.addColorStop(0.35, T.uvBright);
+              grad.addColorStop(1, 'rgba(168,85,247,0)');
+              ctx.fillStyle = grad;
+              ctx.beginPath(); ctx.arc(dotPt.x, dotPt.y, pulse * 2.5, 0, Math.PI * 2); ctx.fill();
+            }
+          });
+        }
+      }
+
+      drawList.sort((a, b) => b.z - a.z);
+      drawList.forEach(item => item.draw());
+
+      // =======================================================================
+      // 8. DIRECT ON-COMPONENT NAME TAGS (CLEAR & IMMEDIATELY READABLE)
+      // =======================================================================
+      if (showLabels || selectedCompId || hoveredCompId) {
+        const tagIds = selectedCompId
+          ? [selectedCompId]
+          : (hoveredCompId ? [hoveredCompId, ...ch.tags.slice(0, 6)] : ch.tags);
+        const placed = [];
+        ctx.font = '600 12px system-ui, -apple-system, sans-serif';
+
+        tagIds.forEach((cid) => {
+          const comp = COMPONENTS.find(c => c.id === cid);
+          if (!comp) return;
+          if (comp.id === 'gantry' && gantryAlpha < 0.25 && selectedCompId !== 'gantry' && ch.id !== 5) return;
+
+          let pos = [...comp.pos];
+          if (isOpticalGroup(comp.id)) {
+            pos[1] += liftY;
+            pos = rotAroundZ(pos, liftedPivot, optAngle);
+          } else if (isWaferStage(comp.id) && ch.id === 5) {
+            const f = optAngle / (Math.PI * 0.5);
+            const tp = comp.id === 'wafer' ? [6, -30, 0] : [6, -18, 0];
+            pos = [lerp(comp.pos[0], tp[0], f), lerp(comp.pos[1], tp[1], f), lerp(comp.pos[2], tp[2], f)];
+          } else if (comp.id === 'stage') {
+            const f = optAngle / (Math.PI * 0.5);
+            pos = [lerp(comp.pos[0], 6, f) + stageShift[0], lerp(comp.pos[1], -6, f) + stageShift[1], comp.pos[2] + stageShift[2]];
+          }
+
+          const sp = project3D(pos);
+          const labelText = (selectedCompId === cid || hoveredCompId === cid) ? `[${comp.num}] ${comp.name}` : comp.short;
+          const tw = ctx.measureText(labelText).width + 12;
+          const th = 20;
+
+          // Center tag near component, nudging cleanly in X and Y if another tag collides
+          let lx = Math.min(canvas.width - tw - 6, Math.max(6, sp.x - tw * 0.5));
+          let ly = Math.min(canvas.height - th - 6, Math.max(6, sp.y - 26));
+          const offsets = [
+            [0, 0], [0, -24], [-68, -16], [68, -16], [0, 28], [-65, 30], [65, 30], [0, -48], [-100, -36], [100, -36], [0, 52]
+          ];
+          for (const [ox, oy] of offsets) {
+            const tx = Math.min(canvas.width - tw - 6, Math.max(6, sp.x - tw * 0.5 + ox));
+            const ty = Math.min(canvas.height - th - 6, Math.max(6, sp.y - 26 + oy));
+            const clash = placed.some(b => !(tx + tw + 4 < b.x || tx > b.x + b.w + 4 || ty + th + 4 < b.y || ty > b.y + b.h + 4));
+            if (!clash) { lx = tx; ly = ty; break; }
+          }
+          placed.push({ x: lx, y: ly, w: tw, h: th });
+
+          const isHot = (selectedCompId === cid || hoveredCompId === cid);
+          ctx.save();
+          ctx.strokeStyle = isHot ? T.primary : 'rgba(148,163,184,0.65)';
+          ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(lx + tw * 0.5, ly + th); ctx.lineTo(sp.x, sp.y); ctx.stroke();
+
+          ctx.fillStyle = isHot ? T.primary : 'rgba(15, 23, 42, 0.86)';
+          ctx.strokeStyle = isHot ? '#ffffff' : T.border;
+          ctx.lineWidth = isHot ? 1.5 : 1;
+          ctx.beginPath();
+          drawRoundRect(ctx, lx, ly, tw, th, 4);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.fillText(labelText, lx + 6, ly + 14);
+          ctx.restore();
+        });
+      }
+
+      // Sync caption, optical telemetry HUD & scrubber UI
+      document.getElementById('chap-title').textContent = ch.title;
+      document.getElementById('chap-badge').textContent = ch.badge;
+      document.getElementById('chap-desc').textContent = ch.desc;
+      document.getElementById('hud-mode').textContent = ch.mode;
+      document.getElementById('hud-formula').textContent = ch.formula;
+      document.getElementById('hud-beam').textContent = ch.beam;
+      document.getElementById('hud-dmd').textContent = ch.dmd;
+      document.getElementById('hud-chuck').textContent = ch.chuck;
+      document.getElementById('scrubber').value = t.toFixed(2);
+      const safeT = Math.max(0, t);
+      const secStr = safeT.toFixed(1).padStart(4, '0');
+      document.getElementById('time-label').textContent = `00:${secStr} / 00:${DURATION}`;
+      const statusEl = document.getElementById('play-status');
+      if (statusEl) {
+        statusEl.textContent = isPlaying ? '● PLAYING' : '❚❚ PAUSED';
+        statusEl.style.color = isPlaying ? 'var(--success)' : '#f59e0b';
+      }
+
+      document.querySelectorAll('.stage-row').forEach(row => {
+        const sid = Number(row.dataset.id);
+        const stEl = row.querySelector('.stage-pill');
+        if (sid === ch.id) {
+          row.style.color = 'var(--foreground)';
+          stEl.textContent = 'ACTIVE';
+          stEl.style.color = 'var(--success)';
+        } else if (sid < ch.id) {
+          row.style.color = 'var(--muted-foreground)';
+          stEl.textContent = 'DONE';
+          stEl.style.color = 'var(--link)';
+        } else {
+          row.style.color = 'var(--muted-foreground)';
+          stEl.textContent = 'WAIT';
+          stEl.style.color = 'var(--muted-foreground)';
+        }
+      });
+
+      document.querySelectorAll('.chap-btn').forEach(btn => {
+        const active = Number(btn.dataset.id) === ch.id;
+        btn.style.backgroundColor = active ? 'var(--primary)' : 'var(--content)';
+        btn.style.color = active ? 'var(--primary-foreground)' : 'var(--foreground)';
+        btn.style.borderColor = active ? 'var(--primary)' : 'var(--border)';
+      });
+    }
+
+    // =========================================================================
+    // 9. UI WIRING, HOVER & RECORDING
+    // =========================================================================
+    const stageStatusEl = document.getElementById('stage-status');
+    const chapterBar = document.getElementById('chapter-bar');
+    CHAPTERS.forEach(ch => {
+      const btn = document.createElement('button');
+      btn.className = 'chap-btn px-2 py-1 rounded border cursor-pointer transition-colors';
+      btn.dataset.id = ch.id;
+      btn.textContent = ch.btnLabel;
+      btn.addEventListener('click', () => {
+        selectedCompId = null;
+        document.getElementById('btn-clear-sel').classList.add('hidden');
+        currentTime = ch.start + 0.05;
+        renderFrame(currentTime);
+      });
+      chapterBar.appendChild(btn);
+
+      const srow = document.createElement('div');
+      srow.className = 'stage-row flex justify-between gap-2 cursor-pointer';
+      srow.dataset.id = ch.id;
+      srow.innerHTML = `<span class="truncate">${ch.btnLabel}</span><span class="stage-pill shrink-0">WAIT</span>`;
+      srow.addEventListener('click', () => btn.click());
+      stageStatusEl.appendChild(srow);
+    });
+
+    function showComponentDetails(comp) {
+      document.getElementById('det-name').textContent = `[${comp.num}] ${comp.name}`;
+      document.getElementById('det-meta').textContent = `${comp.group} · ${comp.spec}`;
+      document.getElementById('det-role').textContent = comp.role;
+    }
+
+    function selectComponent(cid) {
+      selectedCompId = cid;
+      const comp = COMPONENTS.find(c => c.id === cid);
+      if (!comp) return;
+      showComponentDetails(comp);
+      document.getElementById('btn-clear-sel').classList.remove('hidden');
+
+      document.querySelectorAll('.comp-row').forEach(row => {
+        const active = row.dataset.id === cid;
+        row.style.backgroundColor = active ? 'var(--primary)' : 'var(--content)';
+        row.style.color = active ? 'var(--primary-foreground)' : 'var(--foreground)';
+      });
+      renderFrame(currentTime);
+    }
+
+    const compListEl = document.getElementById('comp-list');
+    document.getElementById('comp-count').textContent = String(COMPONENTS.length);
+    COMPONENTS.forEach(comp => {
+      const btn = document.createElement('button');
+      btn.className = 'comp-row w-full text-left px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] flex items-center justify-between gap-2 cursor-pointer';
+      btn.dataset.id = comp.id;
+      btn.innerHTML = `<span class="truncate"><strong class="font-mono">[${comp.num}]</strong> ${comp.name}</span><span class="text-[var(--muted-foreground)] shrink-0">${comp.short}</span>`;
+      btn.addEventListener('click', () => selectComponent(comp.id));
+      compListEl.appendChild(btn);
+    });
+
+    document.getElementById('btn-clear-sel').addEventListener('click', () => {
+      selectedCompId = null;
+      document.getElementById('btn-clear-sel').classList.add('hidden');
+      document.getElementById('det-name').textContent = 'Hover or click any part in 3D';
+      document.getElementById('det-meta').textContent = 'Shows exact physical role & specification';
+      document.getElementById('det-role').textContent = '';
+      document.querySelectorAll('.comp-row').forEach(r => {
+        r.style.backgroundColor = 'var(--content)';
+        r.style.color = 'var(--foreground)';
+      });
+    });
+
+    // =========================================================================
+    // 9B. FULLSCREEN & RECORDING BANNER
+    // =========================================================================
+    document.getElementById('btn-fullscreen').addEventListener('click', () => {
+      const el = document.documentElement;
+      if (!document.fullscreenElement && el.requestFullscreen) {
+        el.requestFullscreen().catch(() => {});
+      } else if (document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    });
+
+    document.getElementById('btn-close-rec').addEventListener('click', () => {
+      document.getElementById('rec-banner').classList.add('hidden');
+    });
+
+    const btnPlay = document.getElementById('btn-play');
+    function syncPlayButton() {
+      btnPlay.textContent = isPlaying ? '⏸ Pause' : '▶ Play';
+    }
+    btnPlay.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      lastWallMs = Date.now();
+      syncPlayButton();
+      renderFrame(currentTime);
+    });
+    document.getElementById('btn-restart').addEventListener('click', () => {
+      currentTime = 0; isPlaying = true; lastWallMs = Date.now(); syncPlayButton(); renderFrame(currentTime);
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && document.activeElement.tagName !== 'BUTTON') {
+        e.preventDefault();
+        btnPlay.click();
+      }
+    });
+    const speeds = [0.5, 1.0, 1.5, 2.0];
+    let speedIdx = 1;
+    document.getElementById('btn-speed').addEventListener('click', (e) => {
+      speedIdx = (speedIdx + 1) % speeds.length;
+      speed = speeds[speedIdx];
+      e.target.textContent = speed.toFixed(1) + '×';
+    });
+    const btnLabels = document.getElementById('btn-labels');
+    btnLabels.addEventListener('click', () => {
+      showLabels = !showLabels;
+      btnLabels.textContent = showLabels ? 'Labels: ON' : 'Labels: OFF';
+      btnLabels.style.backgroundColor = showLabels ? 'var(--primary)' : 'var(--content)';
+      btnLabels.style.color = showLabels ? 'var(--primary-foreground)' : 'var(--foreground)';
+      if (!isPlaying) renderFrame(currentTime);
+    });
+    const btnAuto = document.getElementById('btn-autocam');
+    btnAuto.addEventListener('click', () => {
+      autoCam = !autoCam;
+      btnAuto.textContent = autoCam ? 'Auto Cam: ON' : 'Auto Cam: OFF';
+      btnAuto.style.backgroundColor = autoCam ? 'var(--primary)' : 'var(--content)';
+      btnAuto.style.color = autoCam ? 'var(--primary-foreground)' : 'var(--foreground)';
+    });
+    document.getElementById('scrubber').addEventListener('input', (e) => {
+      currentTime = parseFloat(e.target.value);
+      renderFrame(currentTime);
+    });
+
+    let dragDist = 0;
+    function pickComponentAt(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const cx = (clientX - rect.left) * (canvas.width / rect.width);
+      const cy = (clientY - rect.top) * (canvas.height / rect.height);
+      const hits = hitBoxes.filter(h => cx >= h.x0 && cx <= h.x1 && cy >= h.y0 && cy <= h.y1);
+      hits.sort((a, b) => a.z - b.z);
+      return hits.length > 0 ? hits[0].id : null;
+    }
+
+    canvas.addEventListener('pointerdown', (e) => {
+      dragging = true; dragDist = 0;
+      lastMouse = { x: e.clientX, y: e.clientY };
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (dragging) {
+        const dx = e.clientX - lastMouse.x, dy = e.clientY - lastMouse.y;
+        dragDist += Math.hypot(dx, dy);
+        if (dragDist > 4 && autoCam) {
+          autoCam = false;
+          btnAuto.textContent = 'Auto Cam: OFF';
+          btnAuto.style.backgroundColor = 'var(--content)';
+          btnAuto.style.color = 'var(--foreground)';
+        }
+        camState.yaw += dx * 0.008;
+        camState.pitch = Math.max(0.05, Math.min(1.25, camState.pitch + dy * 0.006));
+        lastMouse = { x: e.clientX, y: e.clientY };
+        if (!isPlaying) renderFrame(currentTime);
+      } else {
+        const hitId = pickComponentAt(e.clientX, e.clientY);
+        if (hitId !== hoveredCompId) {
+          hoveredCompId = hitId;
+          if (!selectedCompId && hitId) {
+            const hc = COMPONENTS.find(c => c.id === hitId);
+            if (hc) showComponentDetails(hc);
+          }
+          if (!isPlaying) renderFrame(currentTime);
+        }
+      }
+    });
+    canvas.addEventListener('pointerup', (e) => {
+      dragging = false;
+      if (dragDist < 5) {
+        const hitId = pickComponentAt(e.clientX, e.clientY);
+        if (hitId) selectComponent(hitId);
+      }
+    });
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      camState.zoom = Math.max(0.65, Math.min(2.4, camState.zoom * (e.deltaY > 0 ? 0.92 : 1.08)));
+      if (!isPlaying) renderFrame(currentTime);
+    }, { passive: false });
+
+    const btnRec = document.getElementById('btn-record');
+    btnRec.addEventListener('click', () => {
+      if (typeof canvas.captureStream !== 'function' || typeof MediaRecorder === 'undefined') {
+        alert('Video export requires Chrome or Edge desktop browser.');
+        return;
+      }
+      const stream = canvas.captureStream(30);
+      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+      const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 2800000 });
+      const chunks = [];
+      rec.ondataavailable = (ev) => { if (ev.data.size > 0) chunks.push(ev.data); };
+      rec.onstop = () => {
+        const blob = new Blob(chunks, { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'BVRIT_DLP_Lithography_3D_Demo.webm'; a.click();
+        btnRec.textContent = '🔴 Record Video (.webm)';
+        btnRec.disabled = false;
+        document.getElementById('rec-banner').classList.remove('hidden');
+      };
+      selectedCompId = null;
+      autoCam = true;
+      currentTime = 0;
+      isPlaying = true;
+      speed = 1.0;
+      lastWallMs = Date.now();
+      syncPlayButton();
+      btnRec.textContent = 'Recording 52s...';
+      btnRec.disabled = true;
+      rec.start();
+      setTimeout(() => { if (rec.state === 'recording') rec.stop(); }, DURATION * 1000 + 300);
+    });
+
+    let lastWallMs = Date.now();
+    let lastRafWallMs = Date.now();
+
+    function reportRuntimeError(err) {
+      const b = document.getElementById('err-banner');
+      if (b) {
+        b.classList.remove('hidden');
+        b.textContent = 'Demo Error: ' + (err && err.message ? err.message : String(err));
+      }
+    }
+
+    function stepAndRender(fromRaf) {
+      const nowMs = Date.now();
+      if (fromRaf) lastRafWallMs = nowMs;
+      const dt = Math.max(0, Math.min(0.1, (nowMs - lastWallMs) / 1000));
+      lastWallMs = nowMs;
+      if (isPlaying && dt > 0) {
+        currentTime = (currentTime + dt * speed) % DURATION;
+      }
+      try {
+        renderFrame(currentTime);
+      } catch (err) {
+        reportRuntimeError(err);
+      }
+    }
+
+    function tick() {
+      requestAnimationFrame(tick);
+      stepAndRender(true);
+    }
+
+    // Fallback interval ensures playback keeps running even if a browser/webview throttles rAF
+    setInterval(() => {
+      if (Date.now() - lastRafWallMs > 90) {
+        stepAndRender(false);
+      }
+    }, 40);
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramT = urlParams.get('t');
+    if (paramT !== null && !Number.isNaN(parseFloat(paramT))) {
+      currentTime = ((parseFloat(paramT) % DURATION) + DURATION) % DURATION;
+      camState = { ...getChapter(currentTime).cam };
+      isPlaying = false;
+    }
+
+    syncPlayButton();
+    try {
+      renderFrame(currentTime);
+    } catch (err) {
+      reportRuntimeError(err);
+    }
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HackerFab BVRIT</title>
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div id="scanlines"></div>
+
+  <!-- Exact IITB Top Monochrome Navigation Bar (Zero team-member tab) -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo" id="navLogoBtn" data-page="home">
+      <img src="images/favicon.png" alt="Wafers" />
+      <span>hackerfabbvrit</span>
+    </a>
+    <ul class="nav-links" id="navMenu">
+      <li><a href="#" data-page="home" class="active">Home</a></li>
+      <li><a href="#" data-page="about">About</a></li>
+      <li><a href="#" data-page="timeline">Journey</a></li>
+      <li><a href="#" data-page="docs">Docs &amp; BOM</a></li>
+      <li><a href="#" data-page="start">Start Your Own HackerFab</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- 1. HOME PAGE (Opening Screen with Logo Clearly Visible) -->
+  <section id="page-home" class="page active visible">
+    <div id="home-particles"></div>
+    <div class="page-inner home-inner">
+      <div class="home-dateline">
+        BVRIT Narsapur &nbsp;·&nbsp; Design | Build | Fabricate &nbsp;·&nbsp; Open-Source Student Chip Fab
+      </div>
+
+      <div class="home-main">
+        <!-- Prominent HackerFab BVRIT Logo Visible Immediately on Opening Page -->
+        <div class="wafer-wrap">
+          <div class="logo-hero-card">
+            <img src="images/logo.png" alt="HackerFab BVRIT — Design | Build | Fabricate" />
+            <div class="logo-hero-sub">
+              <span>Furnace + Spin Coater ✓</span>
+              <span>Litho V1 → <span style="text-transform:none;">2–5 µm</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-text">
+          <h1>
+            Student-built<br />
+            open-source<br />
+            semiconductor fab
+          </h1>
+          <p class="tagline">
+            We build open-source semiconductor fabrication tools at BVRIT to make hands-on chip fabrication accessible to students across India.
+          </p>
+
+          <div class="cta-buttons">
+            <button class="apply-btn" id="openModal">
+              <span>▶ Apply to Join (BVRIT Students)</span>
+            </button>
+            <a href="#" class="start-btn" data-page="start">
+              <span>⚙ Start Your Own HackerFab</span>
+            </a>
+            <a href="#" class="docs-btn" data-page="docs">
+              <span>▤ Documentation &amp; BOM</span>
+            </a>
+            <a href="demo.html" class="discord-btn">
+              <span>◈ 3D Stepper Simulator</span>
+            </a>
+          </div>
+
+          <!-- Social Icon Strip (Inline crisp SVGs) -->
+          <div class="social-buttons">
+            <a href="#" data-page="start" class="social-btn" title="LinkedIn [EDIT]">
+              <svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            </a>
+            <a href="mailto:hackerfabbvrit@bvrit.ac.in" class="social-btn email" title="Email [EDIT]">
+              <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            </a>
+            <a href="#" data-page="start" class="social-btn" title="X / Twitter [EDIT]">
+              <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" data-page="start" class="social-btn" title="Instagram [EDIT]">
+              <svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT & TECHNICAL ROADMAP PAGE (Zero personal member names) -->
+  <section id="page-about" class="page">
+    <div class="page-inner">
+      <h2>About Us</h2>
+      <div class="about-content">
+        <div class="photo-collage" id="photo-collage"></div>
+
+        <div class="about-text">
+          <p class="mission">
+            "Making hands-on semiconductor fabrication accessible to students at BVRIT."
+          </p>
+          <p>
+            Inspired by <a href="https://hackerfabiitb.org/" target="_blank" rel="noopener">HackerFab IITB</a> and the <a href="https://docs.hackerfab.org/home/" target="_blank" rel="noopener">CMU HackerFab network</a>, our student lab at B V Raju Institute of Technology (Narsapur) builds low-cost, open-source chip fabrication equipment from scratch.
+          </p>
+          <p>
+            After successfully building our <strong>Tube Furnace</strong> and <strong>Spin Coater</strong>, our current flagship milestone is a <strong>DLP Maskless Photolithography Stepper</strong> targeting 2–5 µm resolution and functional single-layer IDE &amp; NMOS devices.
+          </p>
+          <div class="about-pillars">
+            <div class="pillar">
+              <div class="pillar-tag">[01] FAB</div>
+              <h4>Semiconductor Fabrication</h4>
+              <p>Open-source tools built by students for real wafer processing.</p>
+            </div>
+            <div class="pillar">
+              <div class="pillar-tag">[02] EDU</div>
+              <h4>Hands-On Learning</h4>
+              <p>Connecting VLSI theory directly with oxidation, spin coating &amp; UV lithography.</p>
+            </div>
+            <div class="pillar">
+              <div class="pillar-tag">[03] OSS</div>
+              <h4>Open Source</h4>
+              <p>All CAD, optics calculations, BOMs &amp; test masks shared openly.</p>
+            </div>
+            <div class="pillar">
+              <div class="pillar-tag">[04] 3D</div>
+              <h4>Interactive 3D Sim</h4>
+              <p>Live 30-part light-path simulator for onboarding &amp; faculty reviews.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-goals-divider"></div>
+      <h2>Our Goals</h2>
+
+      <div class="goals-category">
+        <h3>Technical Roadmap</h3>
+        <p class="goals-intro">Connecting BVRIT's completed Tube Furnace &amp; Spin Coater with our Maskless Lithography Stepper toward working NMOS devices.</p>
+        <div class="tech-goals-grid" id="tech-goals-grid"></div>
+      </div>
+
+      <div class="goals-category">
+        <h3>Growth &amp; Outreach</h3>
+        <div class="growth-goals">
+          <div class="growth-card">
+            <div class="growth-icon">01</div>
+            <div class="growth-content">
+              <h4>7-Subsystem Student Collaboration</h4>
+              <p>Dividing work equally across Optics, DLP UV Mod, Hyderabad CNC Tubes, XYZ GRBL Motion, Software UI, and Wet Chemistry with zero knowledge silos.</p>
+            </div>
+          </div>
+          <div class="growth-card">
+            <div class="growth-icon">02</div>
+            <div class="growth-content">
+              <h4>Complete Open Documentation</h4>
+              <p>Publishing every verified Indian vendor link, Hyderabad machining note, and process recipe right inside our Docs &amp; BOM portal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-logo">hackerfabbvrit · DESIGN | BUILD | FABRICATE</div>
+      <div class="footer-links">
+        <a data-page="home">Home</a>
+        <a data-page="about">About</a>
+        <a data-page="timeline">Journey</a>
+        <a data-page="docs">Docs &amp; BOM</a>
+        <a data-page="start">Start Your Own HackerFab</a>
+        <a href="demo.html">3D Simulator</a>
+      </div>
+      <div class="copyright">HackerFab BVRIT · Open-Source Student Semiconductor Fab · Narsapur, Telangana</div>
+    </footer>
+  </section>
+
+  <!-- 3. JOURNEY PAGE -->
+  <section id="page-timeline" class="page">
+    <div class="page-inner">
+      <h2>Our Journey</h2>
+      <p class="timeline-intro">Key milestones built so far at HackerFab BVRIT.</p>
+      <div class="timeline" id="timeline-list"></div>
+    </div>
+    <footer>
+      <div class="footer-logo">hackerfabbvrit · DESIGN | BUILD | FABRICATE</div>
+      <div class="footer-links">
+        <a data-page="home">Home</a>
+        <a data-page="about">About</a>
+        <a data-page="docs">Docs &amp; BOM</a>
+        <a data-page="start">Start Your Own HackerFab</a>
+      </div>
+      <div class="copyright">HackerFab BVRIT · Open-Source Student Semiconductor Fab</div>
+    </footer>
+  </section>
+
+  <!-- 4. DOCUMENTATION, CALCULATOR & BOM PAGE -->
+  <section id="page-docs" class="page">
+    <div class="page-inner">
+      <h2>Documentation, Calculator &amp; BOM</h2>
+      <p class="timeline-intro">Open-source hardware specifications, 405 nm DLP mods, live optical calculator, and verified Indian procurement sheet.</p>
+
+      <div class="docs-grid">
+        <aside class="brut-box">
+          <input id="doc-search" class="doc-input" type="search" placeholder="Filter docs (RTIR, MF-319...)" />
+          <div id="docs-tabs"></div>
+          <div style="margin-top:0.8rem;">
+            <a href="demo.html" class="discord-btn" style="font-size:0.62rem;">▶ Launch 3D Stepper Demo</a>
+          </div>
+        </aside>
+        <div id="docs-content" class="brut-box docs-article"></div>
+      </div>
+
+      <!-- Optical Calculator -->
+      <div class="calc-grid">
+        <div class="brut-box">
+          <h3 style="font-size:0.82rem;margin-bottom:0.8rem;border-bottom:1.5px solid var(--ink);padding-bottom:0.35rem;">Optical Calculator</h3>
+          <div class="calc-field">
+            <label for="calc-dmd">DMD Engine</label>
+            <select id="calc-dmd"></select>
+          </div>
+          <div class="calc-field">
+            <label for="calc-obj">Objective Lens</label>
+            <select id="calc-obj"></select>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem;">
+            <div class="calc-field"><label for="calc-wl">UV <span style="text-transform:none;">λ (nm)</span></label><input id="calc-wl" type="number" value="405" min="200" max="900" /></div>
+            <div class="calc-field"><label for="calc-die">Die (mm)</label><input id="calc-die" type="number" value="5" min="0.5" max="50" step="0.5" /></div>
+            <div class="calc-field"><label for="calc-ov">Overlap (<span style="text-transform:none;">µm</span>)</label><input id="calc-ov" type="number" value="20" min="0" max="200" /></div>
+          </div>
+        </div>
+
+        <div class="brut-box">
+          <h3 style="font-size:0.82rem;margin-bottom:0.8rem;border-bottom:1.5px solid var(--ink);padding-bottom:0.35rem;">Wafer Output Metrics</h3>
+          <div class="calc-kpi-grid">
+            <div class="calc-kpi"><div class="k">Projected Pixel</div><div id="out-px" class="v">—</div></div>
+            <div class="calc-kpi"><div class="k">1-Shot Area</div><div id="out-fov" class="v">—</div></div>
+            <div class="calc-kpi"><div class="k">Rayleigh Limit</div><div id="out-ray" class="v">—</div></div>
+            <div class="calc-kpi"><div class="k">Depth of Focus</div><div id="out-dof" class="v">—</div></div>
+            <div class="calc-kpi"><div class="k">Step-and-Repeat</div><div id="out-tiles" class="v">—</div></div>
+            <div class="calc-kpi"><div class="k">Est. UV Time</div><div id="out-time" class="v">—</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOM Table -->
+      <div class="bom-toolbar">
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;">
+          <button id="btn-bom-iitb" class="bom-switch-btn active">IITB litho-v1 Replica (~₹1.92L)</button>
+          <button id="btn-bom-bvrit" class="bom-switch-btn">Full BVRIT Build (₹3.0L)</button>
+        </div>
+        <input id="bom-search" class="doc-input" style="max-width:260px;margin:0;" type="search" placeholder="Filter parts or vendors..." />
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead id="bom-head"></thead>
+          <tbody id="bom-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-logo">hackerfabbvrit · DESIGN | BUILD | FABRICATE</div>
+      <div class="footer-links">
+        <a data-page="home">Home</a>
+        <a data-page="about">About</a>
+        <a data-page="timeline">Journey</a>
+        <a data-page="start">Start Your Own HackerFab</a>
+      </div>
+      <div class="copyright">HackerFab BVRIT · Open-Source Student Semiconductor Fab</div>
+    </footer>
+  </section>
+
+  <!-- 5. START YOUR OWN HACKERFAB & CONTACT PAGE -->
+  <section id="page-start" class="page">
+    <div class="page-inner start-page-inner">
+      <h2>Start Your Own HackerFab</h2>
+      <p class="start-intro">
+        Bring open-source semiconductor fabrication to your campus using open hardware blueprints, local CNC machining, and student-led teamwork.
+      </p>
+
+      <div class="start-cta">
+        <a href="#" data-page="docs" class="docs-btn"><span>▤ Read BVRIT Docs &amp; BOM</span></a>
+        <a href="https://hackerfabiitb.gitbook.io/" class="start-btn" target="_blank" rel="noopener"><span>IITB GitBook Docs</span></a>
+        <a href="https://docs.hackerfab.org/" class="start-btn" target="_blank" rel="noopener"><span>CMU HackerFab Docs</span></a>
+        <a href="demo.html" class="discord-btn"><span>◈ Launch 3D Simulator</span></a>
+      </div>
+
+      <h3 class="start-steps-heading">Roadmap</h3>
+      <ol class="start-steps-list">
+        <li><span>01</span> Read HackerFab IITB / CMU documentation and start with one foundational tool (Spin Coater, Tube Furnace, or Lithography).</li>
+        <li><span>02</span> Find faculty advisors and dedicate a small clean/yellow-lit lab corner on campus.</li>
+        <li><span>03</span> Divide your student team equally across Optics, Light Engine, CNC Mechanicals, Motion Firmware, Software, and Chemistry.</li>
+        <li><span>04</span> Source local Hyderabad CNC lens tubes (M27×1.5 with 25.5 mm bore) and verify optics on cheap UV dry-film before spending resist.</li>
+        <li><span>05</span> Document every recipe, test pattern, and BOM link openly for the next student batch.</li>
+      </ol>
+
+      <div class="about-goals-divider"></div>
+      <h2 id="contact">Get in Touch</h2>
+      <div class="contact-content">
+        <p><strong>Location:</strong> B V Raju Institute of Technology (BVRIT), Narsapur, Telangana</p>
+        <p><strong>Lab Room:</strong> [EDIT: Semiconductor / VLSI Lab Room No.]</p>
+        <p><strong>Email:</strong> [EDIT: hackerfabbvrit@bvrit.ac.in]</p>
+        <p style="margin-top:0.9rem;"><em>Update any lab details, completed Tube Furnace / Spin Coater photos, or BOM links anytime in <code>website/assets/site-data.js</code>.</em></p>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-logo">hackerfabbvrit · DESIGN | BUILD | FABRICATE</div>
+      <div class="footer-links">
+        <a data-page="home">Home</a>
+        <a data-page="about">About</a>
+        <a data-page="timeline">Journey</a>
+        <a data-page="docs">Docs &amp; BOM</a>
+      </div>
+      <div class="copyright">HackerFab BVRIT · Open-Source Student Semiconductor Fab</div>
+    </footer>
+  </section>
+
+  <!-- APPLY TO JOIN MODAL (Exact IITB Modal Pattern) -->
+  <div id="applyModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Apply to Join HackerFab BVRIT</h3>
+        <span class="close" id="closeModal">×</span>
+      </div>
+      <div class="modal-body">
+        <div class="apply-intro">
+          <p>Open to students at BVRIT Narsapur excited to design, build hardware, write firmware/vision code, or run cleanroom wet chemistry. [EDIT: insert your application form / email rules]</p>
+        </div>
+        <div class="email-details">
+          <div class="email-info"><strong>Email:</strong> [EDIT: hackerfabbvrit@bvrit.ac.in]</div>
+          <div class="email-info"><strong>Subject:</strong> HackerFab BVRIT Application — Your Name &amp; Roll No.</div>
+          <div class="email-info"><strong>Subsystems:</strong> DLP Optics / CNC CAD / Arduino GRBL / Python UI / Wet Process</div>
+        </div>
+        <p>Tell us your branch/year, what subsystem excites you most, and anything you have built or want to build in our student fab.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/site-data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
